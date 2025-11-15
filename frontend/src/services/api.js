@@ -184,12 +184,6 @@ export const testsAPI = {
       body: JSON.stringify(config),
     }),
 
-  generateTestCases: (projectId, config) =>
-    fetchWithAuth(`/projects/${projectId}/test-cases/generate`, {
-      method: 'POST',
-      body: JSON.stringify(config),
-    }),
-
   uploadTestCaseFile: (projectId, formData) => {
     const token = localStorage.getItem('token');
     return fetch(`${BASE_URL}/projects/${projectId}/test-cases/upload`, {
@@ -284,16 +278,11 @@ export const generatedTestsAPI = {
   // Статус отправки
   getPushStatus: (projectId, batchId) =>
     fetchWithAuth(`/projects/${projectId}/test-batches/${batchId}/push-status`),
-   generateTestCases: async (projectId, data) => {
-    const response = await fetch(`/api/v1/projects/${projectId}/generate-test-cases`, {
+   generateTestCases: (projectId, config) =>
+    fetchWithAuth(`/projects/${projectId}/generate-test-cases`, {  // ← ИСПРАВЛЕН ПУТЬ
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(data),
-    });
-    return await response.json();
-  },
+      body: JSON.stringify(config),
+    }),
 
   exportTestCases: async (projectId, format, testCases) => {
     const response = await fetch(`/api/v1/projects/${projectId}/export-test-cases`, {

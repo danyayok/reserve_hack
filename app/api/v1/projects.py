@@ -364,10 +364,10 @@ async def delete_project(
 
 @router.post("/{project_id}/generate-tests", response_model=dict)
 async def generate_tests(
-    project_id: int,
-    test_config: TestGenerationConfig = Body(...),  # Используем модель
-    db: AsyncSession = Depends(get_db),
-    current_user=Depends(get_current_user)
+        project_id: int,
+        test_config: TestGenerationConfig = Body(...),
+        db: AsyncSession = Depends(get_db),
+        current_user=Depends(get_current_user)
 ):
     """Генерация тестов на основе анализа проекта и конфигурации"""
     repo_path = None
@@ -375,6 +375,7 @@ async def generate_tests(
 
     try:
         test_config = test_config.model_dump()
+
         # 🔥 ГАРАНТИРУЕМ что зависимости инициализированы
         from app.core.dependencies import dependencies
         if not dependencies.is_initialized():
@@ -435,12 +436,12 @@ async def generate_tests(
                 "repo_url": project.repo_url,
                 "branch": project.branch or "main",
                 "technology_stack": project.technology_stack,
-                "local_path": repo_path  # 🔥 ГАРАНТИРУЕМ путь
+                "local_path": repo_path
             },
             "analysis_data": analysis_data,
             "test_config": {
                 **test_config,
-                "repo_path": repo_path,  # 🔥 ДУБЛИРУЕМ для надежности
+                "repo_path": repo_path,
                 "generate_unit_tests": test_config.get("generate_unit_tests", True),
                 "generate_api_tests": test_config.get("generate_api_tests", True),
                 "generate_integration_tests": test_config.get("generate_integration_tests", True),
@@ -468,12 +469,34 @@ async def generate_tests(
             # 🔥 ГАРАНТИРУЕМ сохранение результатов даже при частичном успехе
             if result.get("status") == "success" and result.get("test_files"):
                 logger.info("💾 Saving generated tests to database...")
-                await save_generated_tests(project_id, result, current_user.id, db)
-                logger.info(f"✅ TESTS_SAVED: Tests saved for project {project_id}")
+                batch_id = await save_generated_tests(project_id, result, current_user.id, db)
+                logger.info(f"✅ TESTS_SAVED: Tests saved for project {project_id}, batch {batch_id}")
+
+                # 🔥 ВОЗВРАЩАЕМ ПРАВИЛЬНЫЙ ФОРМАТ ДЛЯ ФРОНТЕНДА
+                response_data = {
+                    "status": "success",
+                    "generated_tests": len(result.get("test_files", {})),
+                    "test_files": result.get("test_files", {}),
+                    "coverage_estimate": result.get("coverage_estimate", 0),
+                    "framework_used": result.get("framework_used", "pytest"),
+                    "batch_id": batch_id,
+                    "message": f"Успешно сгенерировано {len(result.get('test_files', {}))} тестов"
+                }
+
+                # Если есть документация - добавляем в ответ
+                if result.get("documentation_generated"):
+                    response_data["documentation_generated"] = True
+                    response_data["documentation"] = result.get("documentation", {})
+
             else:
                 logger.warning(f"⚠️ NO_TESTS_GENERATED: {result.get('error', 'Unknown error')}")
+                response_data = {
+                    "status": "error",
+                    "error": result.get('error', 'Тесты не были сгенерированы. Проверьте конфигурацию проекта.'),
+                    "message": "Тесты не были сгенерированы. Проверьте конфигурацию проекта."
+                }
 
-            return result
+            return response_data
 
         except Exception as pipeline_error:
             logger.error(f"❌ PIPELINE_EXECUTION_ERROR: {pipeline_error}")
@@ -541,7 +564,7 @@ async def save_generated_tests(project_id: int, generation_result: dict, user_id
 
         if generation_result.get("status") != "success":
             logger.warning("SAVE_TESTS_BATCH: Generation status is not success, skipping save")
-            return
+            return None
 
         # Создаем пачку тестов
         test_batch = TestBatch(
@@ -595,7 +618,7 @@ async def save_generated_tests(project_id: int, generation_result: dict, user_id
                 # Создаем запись теста с привязкой к пачке
                 generated_test = GeneratedTest(
                     project_id=project_id,
-                    test_batch_id=test_batch.id,  # Привязываем к пачке
+                    test_batch_id=test_batch.id,
                     name=filename,
                     file_path=filename,
                     test_type=test_type,
@@ -1664,12 +1687,12 @@ async def generate_test_cases(
 
 @router.post("/{project_id}/test-cases/upload", response_model=TestCaseFileOut)
 async def upload_test_case_file(
+        background_tasks: BackgroundTasks,
         project_id: int,
         file: UploadFile = File(...),
         parsing_config: str = Form("{}"),
         db: AsyncSession = Depends(get_db),
         current_user=Depends(get_current_user),
-        background_tasks: BackgroundTasks
 ):
     """Загрузка файла с тест-кейсами (Excel, Word, etc.)"""
     try:

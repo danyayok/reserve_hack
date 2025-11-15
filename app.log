@@ -22271,3 +22271,822 @@ AttributeError: module 'bcrypt' has no attribute '__about__'
 2025-11-15 10:22:50,805 - qa_automata - INFO - Cloning https://github.com/danyayok/Axenix-hackRND2025 (branch: main) to C:\Users\Danial\AppData\Local\Temp\repo_xfcmqe64
 2025-11-15 10:22:59,683 - qa_automata - INFO - Repository cloned successfully to C:\Users\Danial\AppData\Local\Temp\repo_xfcmqe64
 2025-11-15 10:22:59,684 - qa_automata - ERROR - ❌ Push tests and cases failed: 'TestGenerationPipeline' object has no attribute 'push_tests_to_repository'
+2025-11-15 12:33:42,993 - qa_automata - INFO - 🚀 INIT: Starting app dependencies initialization
+2025-11-15 12:33:42,995 - qa_automata - INFO - ✅ INIT: Dependencies initialized successfully
+2025-11-15 12:33:42,995 - qa_automata - INFO - ✅ INIT: Pipeline: <app.services.generate_pipeline.TestGenerationPipeline object at 0x00000218E15F9400>
+2025-11-15 12:33:42,995 - qa_automata - INFO - All app dependencies initialized
+2025-11-15 12:44:17,356 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\python\qa_automata\.venv\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-11-15 12:44:26,303 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:44:26,787 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:44:49,027 - qa_automata - INFO - Starting REAL analysis for project 5, analysis 20
+2025-11-15 12:44:49,473 - qa_automata - INFO - Analysis task started for analysis 20
+2025-11-15 12:44:52,067 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:44:54,779 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:44:55,520 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:45:05,357 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:45:06,188 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:47:36,871 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:47:37,589 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:50:56,700 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:50:57,450 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:55:07,731 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:55:08,423 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:55:28,730 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 12:55:29,403 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:01:15,355 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:01:15,920 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:01:18,178 - qa_automata - INFO - 🚀 START: Test generation for project 5
+2025-11-15 13:01:18,179 - qa_automata - INFO - ✅ PIPELINE_READY: <app.services.generate_pipeline.TestGenerationPipeline object at 0x00000218E15F9400>
+2025-11-15 13:01:18,212 - qa_automata - INFO - 📁 Project found: EIS_parser_and2libs, repo: https://github.com/danyayok/EIS_parser_and2libs
+2025-11-15 13:01:18,258 - qa_automata - INFO - 📊 Analysis found: 20, has result: True
+2025-11-15 13:01:18,259 - qa_automata - INFO - 📋 Analysis data keys: dict_keys(['technologies', 'frameworks', 'file_structure_summary', 'test_analysis', 'project_structure', 'dependencies', 'complexity_metrics', 'source', 'branch', 'coverage_estimate', 'analysis_timestamp'])
+2025-11-15 13:01:18,260 - qa_automata - INFO - 📥 Downloading repository: https://github.com/danyayok/EIS_parser_and2libs, branch: main
+2025-11-15 13:01:18,261 - qa_automata - INFO - Cloning https://github.com/danyayok/EIS_parser_and2libs (branch: main) to C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2
+2025-11-15 13:01:20,469 - qa_automata - INFO - Repository cloned successfully to C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2
+2025-11-15 13:01:20,469 - qa_automata - INFO - ✅ Repository downloaded to: C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2
+2025-11-15 13:01:20,470 - qa_automata - INFO - 🎯 Starting test generation pipeline...
+2025-11-15 13:01:20,473 - qa_automata - INFO - 🎯 START: Test generation pipeline started
+2025-11-15 13:01:20,473 - qa_automata - INFO - 📁 Project: EIS_parser_and2libs, Path: C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2
+2025-11-15 13:01:20,474 - qa_automata - WARNING - 📁 Empty file structure, analyzing repository...
+2025-11-15 13:01:20,475 - qa_automata - INFO - [DEBUG] Directory contents: ['.git', '.github', '.gitignore', 'LICENSE', 'parser.py', 'README.md', 'requirements.txt', 'src', 'tests']
+2025-11-15 13:01:20,485 - qa_automata - INFO - [DEBUG] Total files found by rglob: 54
+2025-11-15 13:01:20,486 - qa_automata - INFO - [DEBUG] File 0: C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2\.git (is_file: False)
+2025-11-15 13:01:20,487 - qa_automata - INFO - [DEBUG] File 1: C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2\.github (is_file: False)
+2025-11-15 13:01:20,490 - qa_automata - INFO - [DEBUG] File 2: C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2\.gitignore (is_file: True)
+2025-11-15 13:01:20,491 - qa_automata - INFO - [DEBUG] File 3: C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2\LICENSE (is_file: True)
+2025-11-15 13:01:20,492 - qa_automata - INFO - [DEBUG] File 4: C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2\parser.py (is_file: True)
+2025-11-15 13:01:20,493 - qa_automata - INFO - [DEBUG] File 5: C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2\README.md (is_file: True)
+2025-11-15 13:01:20,494 - qa_automata - INFO - [DEBUG] File 6: C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2\requirements.txt (is_file: True)
+2025-11-15 13:01:20,496 - qa_automata - INFO - [DEBUG] File 7: C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2\src (is_file: False)
+2025-11-15 13:01:20,497 - qa_automata - INFO - [DEBUG] File 8: C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2\tests (is_file: False)
+2025-11-15 13:01:20,498 - qa_automata - INFO - [DEBUG] File 9: C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2\.git\config (is_file: True)
+2025-11-15 13:01:20,518 - qa_automata - INFO - Total files found: 38
+2025-11-15 13:01:20,691 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Starting endpoint detection in C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2
+2025-11-15 13:01:20,699 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Found 6 Python files to analyze
+2025-11-15 13:01:20,702 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing parser.py
+2025-11-15 13:01:20,714 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing src\main.py
+2025-11-15 13:01:20,717 - qa_automata - INFO - 🎯 GENERIC_ENDPOINT: GET id in src\main.py:137
+2025-11-15 13:01:20,719 - qa_automata - INFO - 🎯 GENERIC_ENDPOINT: GET id in src\main.py:137
+2025-11-15 13:01:20,720 - qa_automata - INFO - ✅ API_ENDPOINT_FOUND: 2 endpoints in src\main.py
+2025-11-15 13:01:20,723 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing src\__init__.py
+2025-11-15 13:01:20,725 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing tests\fixt.py
+2025-11-15 13:01:20,727 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing tests\__init__.py
+2025-11-15 13:01:20,729 - qa_automata - INFO - 📊 API_ENDPOINT_SUMMARY: Found 2 total endpoints in 1 files
+2025-11-15 13:01:20,729 - qa_automata - INFO - Starting E2E scenario analysis...
+2025-11-15 13:01:20,729 - qa_automata - INFO - 🔍 E2E_SCENARIO_SEARCH: Starting E2E scenario detection in C:\Users\Danial\AppData\Local\Temp\repo_0ss_tbo2
+2025-11-15 13:01:20,835 - qa_automata - INFO - 📊 E2E_SCENARIO_SUMMARY: Found 1 E2E scenarios
+2025-11-15 13:01:20,836 - qa_automata - INFO - FINAL ANALYSIS: 9 project files, 29 ignored files (0 from dependencies)
+2025-11-15 13:01:20,847 - qa_automata - INFO - FILE STRUCTURE: Contains 9 files
+2025-11-15 13:01:20,848 - qa_automata - INFO - FILE SUMMARY: {'total_files': 9, 'code_files': 5, 'test_files': 2, 'total_lines': 253, 'total_size_kb': 48.08}
+2025-11-15 13:01:20,848 - qa_automata - INFO - SAMPLE FILES: ['LICENSE', 'parser.py', 'README.md', 'requirements.txt', 'src\\main.py']
+2025-11-15 13:01:20,849 - qa_automata - INFO - ANALYSIS_RESULT_KEYS: dict_keys(['technologies', 'frameworks', 'file_structure', 'file_structure_summary', 'test_analysis', 'dependencies', 'metrics', 'project_structure', 'complexity_metrics', 'coverage_estimate', 'source', 'branch', 'analysis_timestamp', 'api_endpoints', 'api_endpoints_by_file', 'e2e_scenarios'])
+2025-11-15 13:01:20,851 - qa_automata - INFO - ANALYSIS_TECHNOLOGIES: ['python']
+2025-11-15 13:01:20,852 - qa_automata - INFO - ANALYSIS_METRICS: {'total_files': 9, 'code_files': 5, 'test_files': 2, 'total_lines': 253, 'total_size_kb': 0, 'ignored_files': 29, 'ignored_directories': [], 'dependency_files_count': 0}
+2025-11-15 13:01:20,853 - qa_automata - INFO - ✅ ANALYSIS_VALIDATION: All checks passed
+2025-11-15 13:01:20,908 - qa_automata - INFO - 🤖 AI_START: Generating unit test for parser.py
+2025-11-15 13:01:21,679 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:01:21,682 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33261 characters
+2025-11-15 13:01:21,682 - qa_automata - INFO - 📝 PROMPT_SIZE: 2416 chars, DATA_SIZE: 5872 chars
+2025-11-15 13:01:21,683 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:01:23,019 - qa_automata - ERROR - ❌ Ollama API error: 401 - unauthorized
+
+2025-11-15 13:01:23,025 - qa_automata - WARNING - ⚠️ Ollama response invalid: None
+2025-11-15 13:01:23,026 - qa_automata - WARNING - ⚠️ Ollama_INVALID_RESPONSE
+2025-11-15 13:01:23,026 - qa_automata - INFO - 🔄 Trying g4f...
+2025-11-15 13:02:32,763 - qa_automata - INFO - 🚀 INIT: Starting app dependencies initialization
+2025-11-15 13:02:32,764 - qa_automata - INFO - ✅ INIT: Dependencies initialized successfully
+2025-11-15 13:02:32,764 - qa_automata - INFO - ✅ INIT: Pipeline: <app.services.generate_pipeline.TestGenerationPipeline object at 0x0000027DFF715460>
+2025-11-15 13:02:32,765 - qa_automata - INFO - All app dependencies initialized
+2025-11-15 13:03:47,775 - qa_automata - INFO - 🚀 INIT: Starting app dependencies initialization
+2025-11-15 13:03:47,777 - qa_automata - INFO - ✅ INIT: Dependencies initialized successfully
+2025-11-15 13:03:47,778 - qa_automata - INFO - ✅ INIT: Pipeline: <app.services.generate_pipeline.TestGenerationPipeline object at 0x000001D6210A89E0>
+2025-11-15 13:03:47,778 - qa_automata - INFO - All app dependencies initialized
+2025-11-15 13:03:48,634 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:03:49,375 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:03:50,325 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:03:55,695 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:03:56,296 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:04:02,272 - qa_automata - INFO - 🚀 START: Test generation for project 5
+2025-11-15 13:04:02,272 - qa_automata - INFO - ✅ PIPELINE_READY: <app.services.generate_pipeline.TestGenerationPipeline object at 0x000001D6210A89E0>
+2025-11-15 13:04:02,319 - qa_automata - INFO - 📁 Project found: EIS_parser_and2libs, repo: https://github.com/danyayok/EIS_parser_and2libs
+2025-11-15 13:04:02,375 - qa_automata - INFO - 📊 Analysis found: 20, has result: True
+2025-11-15 13:04:02,376 - qa_automata - INFO - 📋 Analysis data keys: dict_keys(['technologies', 'frameworks', 'file_structure_summary', 'test_analysis', 'project_structure', 'dependencies', 'complexity_metrics', 'source', 'branch', 'coverage_estimate', 'analysis_timestamp'])
+2025-11-15 13:04:02,376 - qa_automata - INFO - 📥 Downloading repository: https://github.com/danyayok/EIS_parser_and2libs, branch: main
+2025-11-15 13:04:02,380 - qa_automata - INFO - Cloning https://github.com/danyayok/EIS_parser_and2libs (branch: main) to C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0
+2025-11-15 13:04:03,799 - qa_automata - INFO - Repository cloned successfully to C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0
+2025-11-15 13:04:03,801 - qa_automata - INFO - ✅ Repository downloaded to: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0
+2025-11-15 13:04:03,801 - qa_automata - INFO - 🎯 Starting test generation pipeline...
+2025-11-15 13:04:03,802 - qa_automata - INFO - 🎯 START: Test generation pipeline started
+2025-11-15 13:04:03,802 - qa_automata - INFO - 📁 Project: EIS_parser_and2libs, Path: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0
+2025-11-15 13:04:03,804 - qa_automata - WARNING - 📁 Empty file structure, analyzing repository...
+2025-11-15 13:04:03,805 - qa_automata - INFO - [DEBUG] Directory contents: ['.git', '.github', '.gitignore', 'LICENSE', 'parser.py', 'README.md', 'requirements.txt', 'src', 'tests']
+2025-11-15 13:04:03,816 - qa_automata - INFO - [DEBUG] Total files found by rglob: 54
+2025-11-15 13:04:03,817 - qa_automata - INFO - [DEBUG] File 0: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0\.git (is_file: False)
+2025-11-15 13:04:03,818 - qa_automata - INFO - [DEBUG] File 1: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0\.github (is_file: False)
+2025-11-15 13:04:03,819 - qa_automata - INFO - [DEBUG] File 2: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0\.gitignore (is_file: True)
+2025-11-15 13:04:03,820 - qa_automata - INFO - [DEBUG] File 3: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0\LICENSE (is_file: True)
+2025-11-15 13:04:03,821 - qa_automata - INFO - [DEBUG] File 4: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0\parser.py (is_file: True)
+2025-11-15 13:04:03,822 - qa_automata - INFO - [DEBUG] File 5: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0\README.md (is_file: True)
+2025-11-15 13:04:03,824 - qa_automata - INFO - [DEBUG] File 6: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0\requirements.txt (is_file: True)
+2025-11-15 13:04:03,826 - qa_automata - INFO - [DEBUG] File 7: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0\src (is_file: False)
+2025-11-15 13:04:03,827 - qa_automata - INFO - [DEBUG] File 8: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0\tests (is_file: False)
+2025-11-15 13:04:03,828 - qa_automata - INFO - [DEBUG] File 9: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0\.git\config (is_file: True)
+2025-11-15 13:04:03,846 - qa_automata - INFO - Total files found: 38
+2025-11-15 13:04:04,012 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Starting endpoint detection in C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0
+2025-11-15 13:04:04,017 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Found 6 Python files to analyze
+2025-11-15 13:04:04,018 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing parser.py
+2025-11-15 13:04:04,025 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing src\main.py
+2025-11-15 13:04:04,030 - qa_automata - INFO - 🎯 GENERIC_ENDPOINT: GET id in src\main.py:137
+2025-11-15 13:04:04,031 - qa_automata - INFO - 🎯 GENERIC_ENDPOINT: GET id in src\main.py:137
+2025-11-15 13:04:04,032 - qa_automata - INFO - ✅ API_ENDPOINT_FOUND: 2 endpoints in src\main.py
+2025-11-15 13:04:04,032 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing src\__init__.py
+2025-11-15 13:04:04,033 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing tests\fixt.py
+2025-11-15 13:04:04,037 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing tests\__init__.py
+2025-11-15 13:04:04,038 - qa_automata - INFO - 📊 API_ENDPOINT_SUMMARY: Found 2 total endpoints in 1 files
+2025-11-15 13:04:04,039 - qa_automata - INFO - Starting E2E scenario analysis...
+2025-11-15 13:04:04,040 - qa_automata - INFO - 🔍 E2E_SCENARIO_SEARCH: Starting E2E scenario detection in C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0
+2025-11-15 13:04:04,090 - qa_automata - INFO - 📊 E2E_SCENARIO_SUMMARY: Found 1 E2E scenarios
+2025-11-15 13:04:04,091 - qa_automata - INFO - FINAL ANALYSIS: 9 project files, 29 ignored files (0 from dependencies)
+2025-11-15 13:04:04,094 - qa_automata - INFO - FILE STRUCTURE: Contains 9 files
+2025-11-15 13:04:04,095 - qa_automata - INFO - FILE SUMMARY: {'total_files': 9, 'code_files': 5, 'test_files': 2, 'total_lines': 253, 'total_size_kb': 48.08}
+2025-11-15 13:04:04,096 - qa_automata - INFO - SAMPLE FILES: ['LICENSE', 'parser.py', 'README.md', 'requirements.txt', 'src\\main.py']
+2025-11-15 13:04:04,096 - qa_automata - INFO - ANALYSIS_RESULT_KEYS: dict_keys(['technologies', 'frameworks', 'file_structure', 'file_structure_summary', 'test_analysis', 'dependencies', 'metrics', 'project_structure', 'complexity_metrics', 'coverage_estimate', 'source', 'branch', 'analysis_timestamp', 'api_endpoints', 'api_endpoints_by_file', 'e2e_scenarios'])
+2025-11-15 13:04:04,097 - qa_automata - INFO - ANALYSIS_TECHNOLOGIES: ['python']
+2025-11-15 13:04:04,098 - qa_automata - INFO - ANALYSIS_METRICS: {'total_files': 9, 'code_files': 5, 'test_files': 2, 'total_lines': 253, 'total_size_kb': 0, 'ignored_files': 29, 'ignored_directories': [], 'dependency_files_count': 0}
+2025-11-15 13:04:04,100 - qa_automata - INFO - ✅ ANALYSIS_VALIDATION: All checks passed
+2025-11-15 13:04:04,131 - qa_automata - INFO - 🤖 AI_START: Generating unit test for parser.py
+2025-11-15 13:04:04,364 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:04:04,366 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33252 characters
+2025-11-15 13:04:04,366 - qa_automata - INFO - 📝 PROMPT_SIZE: 2416 chars, DATA_SIZE: 5872 chars
+2025-11-15 13:04:04,367 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:04:17,918 - qa_automata - INFO - ✅ Ollama response received, length: 5638
+2025-11-15 13:04:17,920 - qa_automata - INFO - ✅ Ollama_SUCCESS: 5638 chars
+2025-11-15 13:04:17,921 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import Mock, patch, MagicMock
+from bs4 import BeautifulSoup
+import requests
+import parser
+
+
+@patch("parser.requests.Session")
+def test_successful_parsing_of_zakupki_da...
+2025-11-15 13:04:17,924 - qa_automata - INFO - ✅ GENERATED_UNIT_TEST: test_unit_parser.py
+2025-11-15 13:04:17,968 - qa_automata - INFO - 🤖 AI_START: Generating unit test for src\main.py
+2025-11-15 13:04:18,088 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:04:18,090 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33252 characters
+2025-11-15 13:04:18,095 - qa_automata - INFO - 📝 PROMPT_SIZE: 2416 chars, DATA_SIZE: 8768 chars
+2025-11-15 13:04:18,096 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:04:50,924 - qa_automata - INFO - ✅ Ollama response received, length: 7833
+2025-11-15 13:04:50,928 - qa_automata - INFO - ✅ Ollama_SUCCESS: 7833 chars
+2025-11-15 13:04:50,929 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import Mock, patch, MagicMock
+from src.main import parser_zakazi
+
+class TestParserZakazi:
+
+    @pytest.fixture
+    def parser(self):
+        return parser_zakazi()
+
+  ...
+2025-11-15 13:04:50,929 - qa_automata - INFO - ✅ GENERATED_UNIT_TEST: test_unit_main.py
+2025-11-15 13:04:50,930 - qa_automata - WARNING - 📄 EMPTY_FILE: src\__init__.py has no content
+2025-11-15 13:04:50,931 - qa_automata - WARNING - 📄 EMPTY_FILE: tests\__init__.py has no content
+2025-11-15 13:04:50,932 - qa_automata - INFO - 🧪 GENERATED_UNIT: 2 unit tests
+2025-11-15 13:04:50,932 - qa_automata - INFO - 🔍 API_ENDPOINTS_FOR_GENERATION: 2 endpoints
+2025-11-15 13:04:50,934 - qa_automata - INFO - 🎯 GENERATING_API_TEST: GET id
+2025-11-15 13:04:50,966 - qa_automata - INFO - 🤖 AI_START: Generating api test for api/GET_id
+2025-11-15 13:04:51,046 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:04:51,048 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33252 characters
+2025-11-15 13:04:51,049 - qa_automata - INFO - 📝 PROMPT_SIZE: 2303 chars, DATA_SIZE: 851 chars
+2025-11-15 13:04:51,050 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:04:57,195 - qa_automata - INFO - ✅ Ollama response received, length: 1271
+2025-11-15 13:04:57,196 - qa_automata - INFO - ✅ Ollama_SUCCESS: 1271 chars
+2025-11-15 13:04:57,197 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import patch
+from src.main import app
+from tests.fixt import client
+
+@pytest.fixture
+def valid_id():
+    return "123"
+
+@pytest.fixture
+def invalid_id():
+    return "ab...
+2025-11-15 13:04:57,198 - qa_automata - INFO - ✅ GENERATED_API_TEST: test_api_get_id.py
+2025-11-15 13:04:57,199 - qa_automata - INFO - 🎯 GENERATING_API_TEST: GET id
+2025-11-15 13:04:57,221 - qa_automata - INFO - 🤖 AI_START: Generating api test for api/GET_id
+2025-11-15 13:04:57,284 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:04:57,286 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33252 characters
+2025-11-15 13:04:57,287 - qa_automata - INFO - 📝 PROMPT_SIZE: 2303 chars, DATA_SIZE: 851 chars
+2025-11-15 13:04:57,288 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:05:11,402 - qa_automata - INFO - ✅ Ollama response received, length: 1273
+2025-11-15 13:05:11,403 - qa_automata - INFO - ✅ Ollama_SUCCESS: 1273 chars
+2025-11-15 13:05:11,403 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from fastapi.testclient import TestClient
+from src.main import app
+
+client = TestClient(app)
+
+@pytest.mark.parametrize("user_id, expected_status", [
+    (1, 200),
+    (999, 404),
+    (-1...
+2025-11-15 13:05:11,404 - qa_automata - INFO - ✅ GENERATED_API_TEST: test_api_get_id.py
+2025-11-15 13:05:11,405 - qa_automata - INFO - 📊 API_GENERATION_RESULT: 1 tests generated
+2025-11-15 13:05:11,405 - qa_automata - INFO - 🌐 GENERATED_API: 1 API tests
+2025-11-15 13:05:11,425 - qa_automata - INFO - 🤖 AI_START: Generating integration test for integration/api_workflow_integration
+2025-11-15 13:05:11,491 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:05:11,495 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33252 characters
+2025-11-15 13:05:11,496 - qa_automata - INFO - 📝 PROMPT_SIZE: 2278 chars, DATA_SIZE: 863 chars
+2025-11-15 13:05:11,497 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:05:18,530 - qa_automata - INFO - ✅ Ollama response received, length: 1780
+2025-11-15 13:05:18,531 - qa_automata - INFO - ✅ Ollama_SUCCESS: 1780 chars
+2025-11-15 13:05:18,531 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import patch, MagicMock
+from src.main import app
+from tests.fixt import client
+
+@pytest.fixture
+def mock_parser():
+    with patch('src.main.parse_data') as mock:
+     ...
+2025-11-15 13:05:18,551 - qa_automata - INFO - 🤖 AI_START: Generating integration test for integration/external_api_integration
+2025-11-15 13:05:18,631 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:05:18,633 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33252 characters
+2025-11-15 13:05:18,633 - qa_automata - INFO - 📝 PROMPT_SIZE: 2278 chars, DATA_SIZE: 863 chars
+2025-11-15 13:05:18,634 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:05:25,699 - qa_automata - INFO - ✅ Ollama response received, length: 1971
+2025-11-15 13:05:25,699 - qa_automata - INFO - ✅ Ollama_SUCCESS: 1971 chars
+2025-11-15 13:05:25,700 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import patch, MagicMock
+from src.main import app
+from tests.fixt import client
+
+@pytest.fixture
+def mock_external_api():
+    with patch('src.main.requests.get') as moc...
+2025-11-15 13:05:25,701 - qa_automata - INFO - 🔗 GENERATED_INTEGRATION: 2 integration tests
+2025-11-15 13:05:25,701 - qa_automata - INFO - 🎯 REALISTIC_COVERAGE: 76.1%
+2025-11-15 13:05:25,702 - qa_automata - INFO - 📊 BREAKDOWN: {'unit': 2, 'api': 1, 'integration': 2, 'e2e': 0, 'total': 5}
+2025-11-15 13:05:25,703 - qa_automata - INFO - 📈 WEIGHTED: 6.2, BONUSES: 16.5
+2025-11-15 13:05:25,703 - qa_automata - INFO - 📁 PROJECT: 5 files, 2 endpoints, 2 existing tests
+2025-11-15 13:05:25,731 - qa_automata - INFO - 🧠 AI_COVERAGE_ESTIMATION: Asking AI to estimate coverage...
+2025-11-15 13:05:25,732 - qa_automata - INFO - 🔄 Asking Ollama for coverage estimation...
+2025-11-15 13:05:30,580 - qa_automata - WARNING - ⚠️ Ollama response invalid: ```json
+{
+  "coverage": 75,
+  "quality_score": 7,
+  "confidence": 0.85,
+  "breakdown": {
+    "unit_c
+2025-11-15 13:05:30,581 - qa_automata - INFO - 🔄 Asking g4f for coverage estimation...
+2025-11-15 13:05:37,005 - qa_automata - INFO - ✅ g4f response received, length: 1477
+2025-11-15 13:05:37,005 - qa_automata - INFO - 🔄 Asking GigaChat for coverage estimation...
+2025-11-15 13:05:37,197 - httpx - INFO - HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2025-11-15 13:05:38,634 - httpx - INFO - HTTP Request: POST https://gigachat.devices.sberbank.ru/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-15 13:05:38,674 - qa_automata - WARNING - ⚠️ GigaChat response invalid
+2025-11-15 13:05:38,699 - qa_automata - INFO - 🔄 Using AI fallback coverage estimation
+2025-11-15 13:05:38,700 - qa_automata - INFO - ✅ PIPELINE_COMPLETE: Status: success
+2025-11-15 13:05:38,725 - qa_automata - INFO - 📊 RESULTS: 5 tests generated
+2025-11-15 13:05:38,725 - qa_automata - INFO - 📁 FILES: 5 test files
+2025-11-15 13:05:38,726 - qa_automata - INFO - 💾 Saving generated tests to database...
+2025-11-15 13:05:38,729 - qa_automata - INFO - SAVE_TESTS_BATCH: Starting to save tests for project 5
+2025-11-15 13:05:39,465 - qa_automata - INFO - SAVE_TESTS_BATCH: Created test batch 26
+2025-11-15 13:05:39,466 - qa_automata - INFO - SAVE_TESTS_BATCH: Saving 5 tests to batch 26
+2025-11-15 13:05:39,466 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_unit_parser.py
+2025-11-15 13:05:39,467 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_unit_parser.py' to batch 26
+2025-11-15 13:05:39,467 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_unit_main.py
+2025-11-15 13:05:39,468 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_unit_main.py' to batch 26
+2025-11-15 13:05:39,469 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_api_get_id.py
+2025-11-15 13:05:39,469 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_api_get_id.py' to batch 26
+2025-11-15 13:05:39,470 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_integration_api_workflow_integration.py
+2025-11-15 13:05:39,471 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_integration_api_workflow_integration.py' to batch 26
+2025-11-15 13:05:39,472 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_integration_external_api_integration.py
+2025-11-15 13:05:39,473 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_integration_external_api_integration.py' to batch 26
+2025-11-15 13:05:39,564 - qa_automata - INFO - SAVE_TESTS_BATCH: Successfully saved 5 tests in batch 26 for project 5
+2025-11-15 13:05:39,565 - qa_automata - INFO - ✅ TESTS_SAVED: Tests saved for project 5
+2025-11-15 13:05:39,565 - qa_automata - INFO - 🧹 Cleaning up temporary repository: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0
+2025-11-15 13:05:39,602 - qa_automata - INFO - Successfully cleaned up temporary repository: C:\Users\Danial\AppData\Local\Temp\repo_4ebfnke0
+2025-11-15 13:05:39,605 - qa_automata - INFO - ✅ Temporary repository cleaned up
+2025-11-15 13:06:10,015 - qa_automata - INFO - 🚀 START: Test generation for project 5
+2025-11-15 13:06:10,016 - qa_automata - INFO - ✅ PIPELINE_READY: <app.services.generate_pipeline.TestGenerationPipeline object at 0x000001D6210A89E0>
+2025-11-15 13:06:10,074 - qa_automata - INFO - 📁 Project found: EIS_parser_and2libs, repo: https://github.com/danyayok/EIS_parser_and2libs
+2025-11-15 13:06:10,134 - qa_automata - INFO - 📊 Analysis found: 20, has result: True
+2025-11-15 13:06:10,135 - qa_automata - INFO - 📋 Analysis data keys: dict_keys(['technologies', 'frameworks', 'file_structure_summary', 'test_analysis', 'project_structure', 'dependencies', 'complexity_metrics', 'source', 'branch', 'coverage_estimate', 'analysis_timestamp'])
+2025-11-15 13:06:10,136 - qa_automata - INFO - 📥 Downloading repository: https://github.com/danyayok/EIS_parser_and2libs, branch: main
+2025-11-15 13:06:10,137 - qa_automata - INFO - Cloning https://github.com/danyayok/EIS_parser_and2libs (branch: main) to C:\Users\Danial\AppData\Local\Temp\repo_vp32esot
+2025-11-15 13:06:11,527 - qa_automata - INFO - Repository cloned successfully to C:\Users\Danial\AppData\Local\Temp\repo_vp32esot
+2025-11-15 13:06:11,529 - qa_automata - INFO - ✅ Repository downloaded to: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot
+2025-11-15 13:06:11,530 - qa_automata - INFO - 🎯 Starting test generation pipeline...
+2025-11-15 13:06:11,530 - qa_automata - INFO - 🎯 START: Test generation pipeline started
+2025-11-15 13:06:11,531 - qa_automata - INFO - 📁 Project: EIS_parser_and2libs, Path: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot
+2025-11-15 13:06:11,532 - qa_automata - WARNING - 📁 Empty file structure, analyzing repository...
+2025-11-15 13:06:11,535 - qa_automata - INFO - [DEBUG] Directory contents: ['.git', '.github', '.gitignore', 'LICENSE', 'parser.py', 'README.md', 'requirements.txt', 'src', 'tests']
+2025-11-15 13:06:11,547 - qa_automata - INFO - [DEBUG] Total files found by rglob: 54
+2025-11-15 13:06:11,550 - qa_automata - INFO - [DEBUG] File 0: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot\.git (is_file: False)
+2025-11-15 13:06:11,551 - qa_automata - INFO - [DEBUG] File 1: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot\.github (is_file: False)
+2025-11-15 13:06:11,552 - qa_automata - INFO - [DEBUG] File 2: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot\.gitignore (is_file: True)
+2025-11-15 13:06:11,563 - qa_automata - INFO - [DEBUG] File 3: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot\LICENSE (is_file: True)
+2025-11-15 13:06:11,568 - qa_automata - INFO - [DEBUG] File 4: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot\parser.py (is_file: True)
+2025-11-15 13:06:11,569 - qa_automata - INFO - [DEBUG] File 5: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot\README.md (is_file: True)
+2025-11-15 13:06:11,570 - qa_automata - INFO - [DEBUG] File 6: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot\requirements.txt (is_file: True)
+2025-11-15 13:06:11,570 - qa_automata - INFO - [DEBUG] File 7: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot\src (is_file: False)
+2025-11-15 13:06:11,571 - qa_automata - INFO - [DEBUG] File 8: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot\tests (is_file: False)
+2025-11-15 13:06:11,571 - qa_automata - INFO - [DEBUG] File 9: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot\.git\config (is_file: True)
+2025-11-15 13:06:11,589 - qa_automata - INFO - Total files found: 38
+2025-11-15 13:06:11,764 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Starting endpoint detection in C:\Users\Danial\AppData\Local\Temp\repo_vp32esot
+2025-11-15 13:06:11,770 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Found 6 Python files to analyze
+2025-11-15 13:06:11,771 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing parser.py
+2025-11-15 13:06:11,774 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing src\main.py
+2025-11-15 13:06:11,781 - qa_automata - INFO - 🎯 GENERIC_ENDPOINT: GET id in src\main.py:137
+2025-11-15 13:06:11,782 - qa_automata - INFO - 🎯 GENERIC_ENDPOINT: GET id in src\main.py:137
+2025-11-15 13:06:11,782 - qa_automata - INFO - ✅ API_ENDPOINT_FOUND: 2 endpoints in src\main.py
+2025-11-15 13:06:11,783 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing src\__init__.py
+2025-11-15 13:06:11,785 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing tests\fixt.py
+2025-11-15 13:06:11,787 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing tests\__init__.py
+2025-11-15 13:06:11,789 - qa_automata - INFO - 📊 API_ENDPOINT_SUMMARY: Found 2 total endpoints in 1 files
+2025-11-15 13:06:11,789 - qa_automata - INFO - Starting E2E scenario analysis...
+2025-11-15 13:06:11,790 - qa_automata - INFO - 🔍 E2E_SCENARIO_SEARCH: Starting E2E scenario detection in C:\Users\Danial\AppData\Local\Temp\repo_vp32esot
+2025-11-15 13:06:11,850 - qa_automata - INFO - 📊 E2E_SCENARIO_SUMMARY: Found 1 E2E scenarios
+2025-11-15 13:06:11,851 - qa_automata - INFO - FINAL ANALYSIS: 9 project files, 29 ignored files (0 from dependencies)
+2025-11-15 13:06:11,851 - qa_automata - INFO - FILE STRUCTURE: Contains 9 files
+2025-11-15 13:06:11,851 - qa_automata - INFO - FILE SUMMARY: {'total_files': 9, 'code_files': 5, 'test_files': 2, 'total_lines': 253, 'total_size_kb': 48.08}
+2025-11-15 13:06:11,851 - qa_automata - INFO - SAMPLE FILES: ['LICENSE', 'parser.py', 'README.md', 'requirements.txt', 'src\\main.py']
+2025-11-15 13:06:11,851 - qa_automata - INFO - ANALYSIS_RESULT_KEYS: dict_keys(['technologies', 'frameworks', 'file_structure', 'file_structure_summary', 'test_analysis', 'dependencies', 'metrics', 'project_structure', 'complexity_metrics', 'coverage_estimate', 'source', 'branch', 'analysis_timestamp', 'api_endpoints', 'api_endpoints_by_file', 'e2e_scenarios'])
+2025-11-15 13:06:11,852 - qa_automata - INFO - ANALYSIS_TECHNOLOGIES: ['python']
+2025-11-15 13:06:11,852 - qa_automata - INFO - ANALYSIS_METRICS: {'total_files': 9, 'code_files': 5, 'test_files': 2, 'total_lines': 253, 'total_size_kb': 0, 'ignored_files': 29, 'ignored_directories': [], 'dependency_files_count': 0}
+2025-11-15 13:06:11,854 - qa_automata - INFO - ✅ ANALYSIS_VALIDATION: All checks passed
+2025-11-15 13:06:11,885 - qa_automata - INFO - 🤖 AI_START: Generating unit test for parser.py
+2025-11-15 13:06:12,225 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:06:12,226 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33327 characters
+2025-11-15 13:06:12,230 - qa_automata - INFO - 📝 PROMPT_SIZE: 2416 chars, DATA_SIZE: 5872 chars
+2025-11-15 13:06:12,232 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:06:30,408 - qa_automata - INFO - ✅ Ollama response received, length: 4236
+2025-11-15 13:06:30,409 - qa_automata - INFO - ✅ Ollama_SUCCESS: 4236 chars
+2025-11-15 13:06:30,410 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import patch, MagicMock
+from parser import zakaz_all, second_one
+
+@pytest.fixture
+def mock_requests():
+    with patch("parser.requests.Session") as mock_session:
+     ...
+2025-11-15 13:06:30,411 - qa_automata - INFO - ✅ GENERATED_UNIT_TEST: test_unit_parser.py
+2025-11-15 13:06:30,434 - qa_automata - INFO - 🤖 AI_START: Generating unit test for src\main.py
+2025-11-15 13:06:30,485 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:06:30,487 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33327 characters
+2025-11-15 13:06:30,488 - qa_automata - INFO - 📝 PROMPT_SIZE: 2416 chars, DATA_SIZE: 8768 chars
+2025-11-15 13:06:30,488 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:06:35,965 - qa_automata - INFO - 🚀 Starting push tests and cases for project 5
+2025-11-15 13:06:36,148 - qa_automata - INFO - Cloning https://github.com/danyayok/EIS_parser_and2libs (branch: main) to C:\Users\Danial\AppData\Local\Temp\repo_uxir_0zl
+2025-11-15 13:06:37,587 - qa_automata - INFO - Repository cloned successfully to C:\Users\Danial\AppData\Local\Temp\repo_uxir_0zl
+2025-11-15 13:06:37,589 - qa_automata - INFO - 🚀 Starting push process for 5 tests and 0 test cases to branch 'qa-automated-tests' in folder 'qa_automated_tests'
+2025-11-15 13:06:38,705 - qa_automata - INFO - ✅ Repository remote is accessible
+2025-11-15 13:06:39,191 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_integration_external_api_integration.py
+2025-11-15 13:06:39,197 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_unit_parser.py
+2025-11-15 13:06:39,201 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_unit_main.py
+2025-11-15 13:06:39,203 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_api_get_id.py
+2025-11-15 13:06:39,206 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_integration_api_workflow_integration.py
+2025-11-15 13:06:39,206 - qa_automata - INFO - 🔄 Starting commit and push to branch 'qa-automated-tests'
+2025-11-15 13:06:39,521 - qa_automata - INFO - ✅ Git authentication configured
+2025-11-15 13:06:39,525 - qa_automata - INFO - 🌱 Creating new branch 'qa-automated-tests'...
+2025-11-15 13:06:39,781 - qa_automata - INFO - ✅ Created and switched to branch 'qa-automated-tests'
+2025-11-15 13:06:39,782 - qa_automata - INFO - 📦 Adding files to git...
+2025-11-15 13:06:40,408 - qa_automata - INFO - 💾 Creating commit: Add generated tests
+2025-11-15 13:06:40,817 - qa_automata - INFO - 🚀 Pushing to remote branch 'qa-automated-tests'...
+2025-11-15 13:06:43,241 - qa_automata - INFO - ✅ Successfully pushed to branch 'qa-automated-tests'
+2025-11-15 13:06:43,857 - qa_automata - INFO - ✅ Successfully pushed 5 tests and 0 test cases to branch 'qa-automated-tests' in folder 'qa_automated_tests'
+2025-11-15 13:06:53,327 - qa_automata - INFO - ✅ Ollama response received, length: 7399
+2025-11-15 13:06:53,329 - qa_automata - INFO - ✅ Ollama_SUCCESS: 7399 chars
+2025-11-15 13:06:53,330 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import Mock, patch, MagicMock
+from src.main import parser_zakazi
+
+class TestParserZakazi:
+    @pytest.fixture
+    def parser(self):
+        return parser_zakazi()
+
+   ...
+2025-11-15 13:06:53,331 - qa_automata - INFO - ✅ GENERATED_UNIT_TEST: test_unit_main.py
+2025-11-15 13:06:53,332 - qa_automata - WARNING - 📄 EMPTY_FILE: src\__init__.py has no content
+2025-11-15 13:06:53,335 - qa_automata - WARNING - 📄 EMPTY_FILE: tests\__init__.py has no content
+2025-11-15 13:06:53,335 - qa_automata - INFO - 🧪 GENERATED_UNIT: 2 unit tests
+2025-11-15 13:06:53,336 - qa_automata - INFO - 🔍 API_ENDPOINTS_FOR_GENERATION: 2 endpoints
+2025-11-15 13:06:53,337 - qa_automata - INFO - 🎯 GENERATING_API_TEST: GET id
+2025-11-15 13:06:53,356 - qa_automata - INFO - 🤖 AI_START: Generating api test for api/GET_id
+2025-11-15 13:06:53,406 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:06:53,407 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33327 characters
+2025-11-15 13:06:53,408 - qa_automata - INFO - 📝 PROMPT_SIZE: 2303 chars, DATA_SIZE: 851 chars
+2025-11-15 13:06:53,409 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:07:11,089 - qa_automata - INFO - ✅ Ollama response received, length: 6871
+2025-11-15 13:07:11,091 - qa_automata - INFO - ✅ Ollama_SUCCESS: 6871 chars
+2025-11-15 13:07:11,091 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from fastapi.testclient import TestClient
+from src.main import app
+
+client = TestClient(app)
+
+@pytest.mark.parametrize("item_id, expected_status", [
+    (1, 200),
+    (999, 404),
+    (-1...
+2025-11-15 13:07:11,096 - qa_automata - INFO - ✅ GENERATED_API_TEST: test_api_get_id.py
+2025-11-15 13:07:11,098 - qa_automata - INFO - 🎯 GENERATING_API_TEST: GET id
+2025-11-15 13:07:11,122 - qa_automata - INFO - 🤖 AI_START: Generating api test for api/GET_id
+2025-11-15 13:07:11,409 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:07:11,410 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33327 characters
+2025-11-15 13:07:11,415 - qa_automata - INFO - 📝 PROMPT_SIZE: 2303 chars, DATA_SIZE: 851 chars
+2025-11-15 13:07:11,416 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:07:21,639 - qa_automata - INFO - ✅ Ollama response received, length: 839
+2025-11-15 13:07:21,640 - qa_automata - INFO - ✅ Ollama_SUCCESS: 839 chars
+2025-11-15 13:07:21,641 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from fastapi.testclient import TestClient
+from src.main import app
+
+client = TestClient(app)
+
+@pytest.mark.parametrize("item_id, expected_status", [
+    (1, 200),
+    (999, 404),
+    ("i...
+2025-11-15 13:07:21,642 - qa_automata - INFO - ✅ GENERATED_API_TEST: test_api_get_id.py
+2025-11-15 13:07:21,643 - qa_automata - INFO - 📊 API_GENERATION_RESULT: 1 tests generated
+2025-11-15 13:07:21,643 - qa_automata - INFO - 🌐 GENERATED_API: 1 API tests
+2025-11-15 13:07:21,668 - qa_automata - INFO - 🤖 AI_START: Generating integration test for integration/api_workflow_integration
+2025-11-15 13:07:21,747 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:07:21,751 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33327 characters
+2025-11-15 13:07:21,752 - qa_automata - INFO - 📝 PROMPT_SIZE: 2278 chars, DATA_SIZE: 863 chars
+2025-11-15 13:07:21,753 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:07:52,457 - qa_automata - INFO - ✅ Ollama response received, length: 3262
+2025-11-15 13:07:52,458 - qa_automata - INFO - ✅ Ollama_SUCCESS: 3262 chars
+2025-11-15 13:07:52,458 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import patch, MagicMock
+from src.main import app
+from parser import parse_data
+
+
+@pytest.fixture
+def client():
+    with app.test_client() as client:
+        yield clie...
+2025-11-15 13:07:52,477 - qa_automata - INFO - 🤖 AI_START: Generating integration test for integration/external_api_integration
+2025-11-15 13:07:52,525 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:07:52,526 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33327 characters
+2025-11-15 13:07:52,527 - qa_automata - INFO - 📝 PROMPT_SIZE: 2278 chars, DATA_SIZE: 863 chars
+2025-11-15 13:07:52,527 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:07:58,722 - qa_automata - INFO - ✅ Ollama response received, length: 2121
+2025-11-15 13:07:58,725 - qa_automata - INFO - ✅ Ollama_SUCCESS: 2121 chars
+2025-11-15 13:07:58,725 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import patch, MagicMock
+from src.main import app
+from tests.fixt import client
+
+@pytest.fixture
+def mock_external_service():
+    with patch('src.main.external_api_call...
+2025-11-15 13:07:58,726 - qa_automata - INFO - 🔗 GENERATED_INTEGRATION: 2 integration tests
+2025-11-15 13:07:58,727 - qa_automata - INFO - 🎯 REALISTIC_COVERAGE: 76.1%
+2025-11-15 13:07:58,728 - qa_automata - INFO - 📊 BREAKDOWN: {'unit': 2, 'api': 1, 'integration': 2, 'e2e': 0, 'total': 5}
+2025-11-15 13:07:58,728 - qa_automata - INFO - 📈 WEIGHTED: 6.2, BONUSES: 16.5
+2025-11-15 13:07:58,729 - qa_automata - INFO - 📁 PROJECT: 5 files, 2 endpoints, 2 existing tests
+2025-11-15 13:07:58,756 - qa_automata - INFO - 🧠 AI_COVERAGE_ESTIMATION: Asking AI to estimate coverage...
+2025-11-15 13:07:58,757 - qa_automata - INFO - 🔄 Asking Ollama for coverage estimation...
+2025-11-15 13:08:01,781 - qa_automata - WARNING - ⚠️ Ollama response invalid: ```json
+{
+  "coverage": 85,
+  "quality_score": 8,
+  "confidence": 0.9,
+  "breakdown": {
+    "unit_co
+2025-11-15 13:08:01,781 - qa_automata - INFO - 🔄 Asking g4f for coverage estimation...
+2025-11-15 13:08:09,326 - qa_automata - INFO - ✅ g4f response received, length: 2059
+2025-11-15 13:08:09,326 - qa_automata - INFO - 🔄 Asking GigaChat for coverage estimation...
+2025-11-15 13:08:10,875 - httpx - INFO - HTTP Request: POST https://gigachat.devices.sberbank.ru/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-15 13:08:10,877 - qa_automata - WARNING - ⚠️ GigaChat response invalid
+2025-11-15 13:08:10,878 - qa_automata - INFO - 🔄 Using AI fallback coverage estimation
+2025-11-15 13:08:10,878 - qa_automata - INFO - ✅ PIPELINE_COMPLETE: Status: success
+2025-11-15 13:08:10,879 - qa_automata - INFO - 📊 RESULTS: 5 tests generated
+2025-11-15 13:08:10,880 - qa_automata - INFO - 📁 FILES: 5 test files
+2025-11-15 13:08:10,882 - qa_automata - INFO - 💾 Saving generated tests to database...
+2025-11-15 13:08:10,882 - qa_automata - INFO - SAVE_TESTS_BATCH: Starting to save tests for project 5
+2025-11-15 13:08:11,245 - qa_automata - INFO - SAVE_TESTS_BATCH: Created test batch 27
+2025-11-15 13:08:11,247 - qa_automata - INFO - SAVE_TESTS_BATCH: Saving 5 tests to batch 27
+2025-11-15 13:08:11,248 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_unit_parser.py
+2025-11-15 13:08:11,249 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_unit_parser.py' to batch 27
+2025-11-15 13:08:11,250 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_unit_main.py
+2025-11-15 13:08:11,250 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_unit_main.py' to batch 27
+2025-11-15 13:08:11,251 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_api_get_id.py
+2025-11-15 13:08:11,252 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_api_get_id.py' to batch 27
+2025-11-15 13:08:11,252 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_integration_api_workflow_integration.py
+2025-11-15 13:08:11,253 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_integration_api_workflow_integration.py' to batch 27
+2025-11-15 13:08:11,254 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_integration_external_api_integration.py
+2025-11-15 13:08:11,254 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_integration_external_api_integration.py' to batch 27
+2025-11-15 13:08:11,315 - qa_automata - INFO - SAVE_TESTS_BATCH: Successfully saved 5 tests in batch 27 for project 5
+2025-11-15 13:08:11,315 - qa_automata - INFO - ✅ TESTS_SAVED: Tests saved for project 5
+2025-11-15 13:08:11,316 - qa_automata - INFO - 🧹 Cleaning up temporary repository: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot
+2025-11-15 13:08:11,351 - qa_automata - INFO - Successfully cleaned up temporary repository: C:\Users\Danial\AppData\Local\Temp\repo_vp32esot
+2025-11-15 13:08:11,352 - qa_automata - INFO - ✅ Temporary repository cleaned up
+2025-11-15 13:08:56,658 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:08:57,164 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:14:35,008 - qa_automata - INFO - 🚀 INIT: Starting app dependencies initialization
+2025-11-15 13:14:35,009 - qa_automata - INFO - ✅ INIT: Dependencies initialized successfully
+2025-11-15 13:14:35,009 - qa_automata - INFO - ✅ INIT: Pipeline: <app.services.generate_pipeline.TestGenerationPipeline object at 0x000001EEF3F07C20>
+2025-11-15 13:14:35,010 - qa_automata - INFO - All app dependencies initialized
+2025-11-15 13:14:49,610 - qa_automata - INFO - 🚀 START: Test generation for project 5
+2025-11-15 13:14:49,610 - qa_automata - INFO - ✅ PIPELINE_READY: <app.services.generate_pipeline.TestGenerationPipeline object at 0x000001EEF3F07C20>
+2025-11-15 13:14:49,660 - qa_automata - INFO - 📁 Project found: EIS_parser_and2libs, repo: https://github.com/danyayok/EIS_parser_and2libs
+2025-11-15 13:14:49,710 - qa_automata - INFO - 📊 Analysis found: 20, has result: True
+2025-11-15 13:14:49,711 - qa_automata - INFO - 📋 Analysis data keys: dict_keys(['technologies', 'frameworks', 'file_structure_summary', 'test_analysis', 'project_structure', 'dependencies', 'complexity_metrics', 'source', 'branch', 'coverage_estimate', 'analysis_timestamp'])
+2025-11-15 13:14:49,712 - qa_automata - INFO - 📥 Downloading repository: https://github.com/danyayok/EIS_parser_and2libs, branch: main
+2025-11-15 13:14:49,715 - qa_automata - INFO - Cloning https://github.com/danyayok/EIS_parser_and2libs (branch: main) to C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u
+2025-11-15 13:14:52,974 - qa_automata - INFO - Repository cloned successfully to C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u
+2025-11-15 13:14:52,975 - qa_automata - INFO - ✅ Repository downloaded to: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u
+2025-11-15 13:14:52,976 - qa_automata - INFO - 🎯 Starting test generation pipeline...
+2025-11-15 13:14:52,976 - qa_automata - INFO - 🎯 START: Test generation pipeline started
+2025-11-15 13:14:52,977 - qa_automata - INFO - 📁 Project: EIS_parser_and2libs, Path: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u
+2025-11-15 13:14:52,978 - qa_automata - WARNING - 📁 Empty file structure, analyzing repository...
+2025-11-15 13:14:52,980 - qa_automata - INFO - [DEBUG] Directory contents: ['.git', '.github', '.gitignore', 'LICENSE', 'parser.py', 'README.md', 'requirements.txt', 'src', 'tests']
+2025-11-15 13:14:52,988 - qa_automata - INFO - [DEBUG] Total files found by rglob: 54
+2025-11-15 13:14:52,990 - qa_automata - INFO - [DEBUG] File 0: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u\.git (is_file: False)
+2025-11-15 13:14:52,991 - qa_automata - INFO - [DEBUG] File 1: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u\.github (is_file: False)
+2025-11-15 13:14:52,992 - qa_automata - INFO - [DEBUG] File 2: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u\.gitignore (is_file: True)
+2025-11-15 13:14:52,993 - qa_automata - INFO - [DEBUG] File 3: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u\LICENSE (is_file: True)
+2025-11-15 13:14:52,994 - qa_automata - INFO - [DEBUG] File 4: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u\parser.py (is_file: True)
+2025-11-15 13:14:52,995 - qa_automata - INFO - [DEBUG] File 5: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u\README.md (is_file: True)
+2025-11-15 13:14:52,996 - qa_automata - INFO - [DEBUG] File 6: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u\requirements.txt (is_file: True)
+2025-11-15 13:14:52,997 - qa_automata - INFO - [DEBUG] File 7: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u\src (is_file: False)
+2025-11-15 13:14:52,998 - qa_automata - INFO - [DEBUG] File 8: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u\tests (is_file: False)
+2025-11-15 13:14:52,999 - qa_automata - INFO - [DEBUG] File 9: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u\.git\config (is_file: True)
+2025-11-15 13:14:53,017 - qa_automata - INFO - Total files found: 38
+2025-11-15 13:14:53,184 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Starting endpoint detection in C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u
+2025-11-15 13:14:53,195 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Found 6 Python files to analyze
+2025-11-15 13:14:53,195 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing parser.py
+2025-11-15 13:14:53,201 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing src\main.py
+2025-11-15 13:14:53,207 - qa_automata - INFO - 🎯 GENERIC_ENDPOINT: GET id in src\main.py:137
+2025-11-15 13:14:53,208 - qa_automata - INFO - 🎯 GENERIC_ENDPOINT: GET id in src\main.py:137
+2025-11-15 13:14:53,209 - qa_automata - INFO - ✅ API_ENDPOINT_FOUND: 2 endpoints in src\main.py
+2025-11-15 13:14:53,211 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing src\__init__.py
+2025-11-15 13:14:53,212 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing tests\fixt.py
+2025-11-15 13:14:53,215 - qa_automata - INFO - 🔍 API_ENDPOINT_SEARCH: Analyzing tests\__init__.py
+2025-11-15 13:14:53,216 - qa_automata - INFO - 📊 API_ENDPOINT_SUMMARY: Found 2 total endpoints in 1 files
+2025-11-15 13:14:53,218 - qa_automata - INFO - Starting E2E scenario analysis...
+2025-11-15 13:14:53,218 - qa_automata - INFO - 🔍 E2E_SCENARIO_SEARCH: Starting E2E scenario detection in C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u
+2025-11-15 13:14:53,277 - qa_automata - INFO - 📊 E2E_SCENARIO_SUMMARY: Found 1 E2E scenarios
+2025-11-15 13:14:53,278 - qa_automata - INFO - FINAL ANALYSIS: 9 project files, 29 ignored files (0 from dependencies)
+2025-11-15 13:14:53,279 - qa_automata - INFO - FILE STRUCTURE: Contains 9 files
+2025-11-15 13:14:53,279 - qa_automata - INFO - FILE SUMMARY: {'total_files': 9, 'code_files': 5, 'test_files': 2, 'total_lines': 253, 'total_size_kb': 48.08}
+2025-11-15 13:14:53,280 - qa_automata - INFO - SAMPLE FILES: ['LICENSE', 'parser.py', 'README.md', 'requirements.txt', 'src\\main.py']
+2025-11-15 13:14:53,281 - qa_automata - INFO - ANALYSIS_RESULT_KEYS: dict_keys(['technologies', 'frameworks', 'file_structure', 'file_structure_summary', 'test_analysis', 'dependencies', 'metrics', 'project_structure', 'complexity_metrics', 'coverage_estimate', 'source', 'branch', 'analysis_timestamp', 'api_endpoints', 'api_endpoints_by_file', 'e2e_scenarios'])
+2025-11-15 13:14:53,282 - qa_automata - INFO - ANALYSIS_TECHNOLOGIES: ['python']
+2025-11-15 13:14:53,283 - qa_automata - INFO - ANALYSIS_METRICS: {'total_files': 9, 'code_files': 5, 'test_files': 2, 'total_lines': 253, 'total_size_kb': 0, 'ignored_files': 29, 'ignored_directories': [], 'dependency_files_count': 0}
+2025-11-15 13:14:53,284 - qa_automata - INFO - ✅ ANALYSIS_VALIDATION: All checks passed
+2025-11-15 13:14:53,312 - qa_automata - INFO - 🤖 AI_START: Generating unit test for parser.py
+2025-11-15 13:14:53,565 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:14:53,566 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33286 characters
+2025-11-15 13:14:53,567 - qa_automata - INFO - 📝 PROMPT_SIZE: 2416 chars, DATA_SIZE: 5872 chars
+2025-11-15 13:14:53,568 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:15:01,509 - qa_automata - INFO - ✅ Ollama response received, length: 2146
+2025-11-15 13:15:01,510 - qa_automata - INFO - ✅ Ollama_SUCCESS: 2146 chars
+2025-11-15 13:15:01,510 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import Mock, patch
+from parser import zakaz_all, second_one
+
+@pytest.fixture
+def mock_session():
+    with patch("parser.requests.Session") as mock:
+        yield mock
+...
+2025-11-15 13:15:01,511 - qa_automata - INFO - ✅ GENERATED_UNIT_TEST: test_unit_parser.py
+2025-11-15 13:15:01,535 - qa_automata - INFO - 🤖 AI_START: Generating unit test for src\main.py
+2025-11-15 13:15:01,588 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:15:01,593 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33286 characters
+2025-11-15 13:15:01,595 - qa_automata - INFO - 📝 PROMPT_SIZE: 2416 chars, DATA_SIZE: 8768 chars
+2025-11-15 13:15:01,596 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:15:14,091 - qa_automata - INFO - ✅ Ollama response received, length: 5923
+2025-11-15 13:15:14,092 - qa_automata - INFO - ✅ Ollama_SUCCESS: 5923 chars
+2025-11-15 13:15:14,094 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import Mock, patch, MagicMock
+from src.main import parser_zakazi
+
+class TestParserZakazi:
+    @pytest.fixture
+    def parser(self):
+        return parser_zakazi()
+
+   ...
+2025-11-15 13:15:14,095 - qa_automata - INFO - ✅ GENERATED_UNIT_TEST: test_unit_main.py
+2025-11-15 13:15:14,096 - qa_automata - WARNING - 📄 EMPTY_FILE: src\__init__.py has no content
+2025-11-15 13:15:14,098 - qa_automata - WARNING - 📄 EMPTY_FILE: tests\__init__.py has no content
+2025-11-15 13:15:14,098 - qa_automata - INFO - 🧪 GENERATED_UNIT: 2 unit tests
+2025-11-15 13:15:14,099 - qa_automata - INFO - 🔍 API_ENDPOINTS_FOR_GENERATION: 2 endpoints
+2025-11-15 13:15:14,101 - qa_automata - INFO - 🎯 GENERATING_API_TEST: GET id
+2025-11-15 13:15:14,124 - qa_automata - INFO - 🤖 AI_START: Generating api test for api/GET_id
+2025-11-15 13:15:14,180 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:15:14,181 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33286 characters
+2025-11-15 13:15:14,182 - qa_automata - INFO - 📝 PROMPT_SIZE: 2303 chars, DATA_SIZE: 851 chars
+2025-11-15 13:15:14,183 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:15:18,141 - qa_automata - INFO - ✅ Ollama response received, length: 989
+2025-11-15 13:15:18,142 - qa_automata - INFO - ✅ Ollama_SUCCESS: 989 chars
+2025-11-15 13:15:18,143 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from fastapi.testclient import TestClient
+from src.main import app
+
+client = TestClient(app)
+
+def test_get_id_valid():
+    response = client.get("/id")
+    assert response.status_code in...
+2025-11-15 13:15:18,144 - qa_automata - INFO - ✅ GENERATED_API_TEST: test_api_get_id.py
+2025-11-15 13:15:18,145 - qa_automata - INFO - 🎯 GENERATING_API_TEST: GET id
+2025-11-15 13:15:18,163 - qa_automata - INFO - 🤖 AI_START: Generating api test for api/GET_id
+2025-11-15 13:15:18,221 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:15:18,226 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33286 characters
+2025-11-15 13:15:18,227 - qa_automata - INFO - 📝 PROMPT_SIZE: 2303 chars, DATA_SIZE: 851 chars
+2025-11-15 13:15:18,227 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:15:23,377 - qa_automata - INFO - ✅ Ollama response received, length: 1419
+2025-11-15 13:15:23,378 - qa_automata - INFO - ✅ Ollama_SUCCESS: 1419 chars
+2025-11-15 13:15:23,378 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from fastapi.testclient import TestClient
+from src.main import app
+
+client = TestClient(app)
+
+@pytest.mark.parametrize("item_id, expected_status", [
+    (1, 200),
+    (999, 404),
+    ("i...
+2025-11-15 13:15:23,378 - qa_automata - INFO - ✅ GENERATED_API_TEST: test_api_get_id.py
+2025-11-15 13:15:23,379 - qa_automata - INFO - 📊 API_GENERATION_RESULT: 1 tests generated
+2025-11-15 13:15:23,379 - qa_automata - INFO - 🌐 GENERATED_API: 1 API tests
+2025-11-15 13:15:23,397 - qa_automata - INFO - 🤖 AI_START: Generating integration test for integration/api_workflow_integration
+2025-11-15 13:15:23,452 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:15:23,454 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33286 characters
+2025-11-15 13:15:23,456 - qa_automata - INFO - 📝 PROMPT_SIZE: 2278 chars, DATA_SIZE: 863 chars
+2025-11-15 13:15:23,458 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:15:30,337 - qa_automata - INFO - ✅ Ollama response received, length: 2243
+2025-11-15 13:15:30,339 - qa_automata - INFO - ✅ Ollama_SUCCESS: 2243 chars
+2025-11-15 13:15:30,341 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import patch, MagicMock
+from src.main import app
+from tests.fixt import client
+
+@pytest.fixture
+def mock_parser():
+    with patch('src.main.parse_data') as mock:
+     ...
+2025-11-15 13:15:30,362 - qa_automata - INFO - 🤖 AI_START: Generating integration test for integration/external_api_integration
+2025-11-15 13:15:30,433 - qa_automata - INFO - 📁 Complete project structure scanned: 38 files
+2025-11-15 13:15:30,434 - qa_automata - INFO - 📁 CONTEXT_SIZE: Project context has 33286 characters
+2025-11-15 13:15:30,435 - qa_automata - INFO - 📝 PROMPT_SIZE: 2278 chars, DATA_SIZE: 863 chars
+2025-11-15 13:15:30,436 - qa_automata - INFO - 🔄 Trying Ollama...
+2025-11-15 13:15:36,101 - qa_automata - INFO - ✅ Ollama response received, length: 1772
+2025-11-15 13:15:36,102 - qa_automata - INFO - ✅ Ollama_SUCCESS: 1772 chars
+2025-11-15 13:15:36,102 - qa_automata - INFO - 📄 RESPONSE_PREVIEW: import pytest
+from unittest.mock import patch, MagicMock
+from src.main import app
+from tests.fixt import client
+
+@pytest.fixture
+def mock_external_service():
+    with patch('src.main.external_service_...
+2025-11-15 13:15:36,103 - qa_automata - INFO - 🔗 GENERATED_INTEGRATION: 2 integration tests
+2025-11-15 13:15:36,103 - qa_automata - INFO - 🎯 REALISTIC_COVERAGE: 76.1%
+2025-11-15 13:15:36,103 - qa_automata - INFO - 📊 BREAKDOWN: {'unit': 2, 'api': 1, 'integration': 2, 'e2e': 0, 'total': 5}
+2025-11-15 13:15:36,104 - qa_automata - INFO - 📈 WEIGHTED: 6.2, BONUSES: 16.5
+2025-11-15 13:15:36,104 - qa_automata - INFO - 📁 PROJECT: 5 files, 2 endpoints, 2 existing tests
+2025-11-15 13:15:36,123 - qa_automata - INFO - 🧠 AI_COVERAGE_ESTIMATION: Asking AI to estimate coverage...
+2025-11-15 13:15:36,135 - qa_automata - INFO - 🔄 Asking Ollama for coverage estimation...
+2025-11-15 13:15:41,715 - qa_automata - WARNING - ⚠️ Ollama response invalid: ```json
+{
+  "coverage": 75,
+  "quality_score": 7,
+  "confidence": 0.85,
+  "breakdown": {
+    "unit_c
+2025-11-15 13:15:41,715 - qa_automata - INFO - 🔄 Asking g4f for coverage estimation...
+2025-11-15 13:15:53,662 - qa_automata - INFO - ✅ g4f response received, length: 2878
+2025-11-15 13:15:53,664 - qa_automata - INFO - 🔄 Asking GigaChat for coverage estimation...
+2025-11-15 13:15:53,771 - httpx - INFO - HTTP Request: POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth "HTTP/1.1 200 OK"
+2025-11-15 13:15:55,391 - httpx - INFO - HTTP Request: POST https://gigachat.devices.sberbank.ru/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-15 13:15:55,393 - qa_automata - WARNING - ⚠️ GigaChat response invalid
+2025-11-15 13:15:55,394 - qa_automata - INFO - 🔄 Using AI fallback coverage estimation
+2025-11-15 13:15:55,394 - qa_automata - INFO - ✅ PIPELINE_COMPLETE: Status: success
+2025-11-15 13:15:55,394 - qa_automata - INFO - 📊 RESULTS: 5 tests generated
+2025-11-15 13:15:55,395 - qa_automata - INFO - 📁 FILES: 5 test files
+2025-11-15 13:15:55,395 - qa_automata - INFO - 💾 Saving generated tests to database...
+2025-11-15 13:15:55,395 - qa_automata - INFO - SAVE_TESTS_BATCH: Starting to save tests for project 5
+2025-11-15 13:15:55,732 - qa_automata - INFO - SAVE_TESTS_BATCH: Created test batch 28
+2025-11-15 13:15:55,733 - qa_automata - INFO - SAVE_TESTS_BATCH: Saving 5 tests to batch 28
+2025-11-15 13:15:55,733 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_unit_parser.py
+2025-11-15 13:15:55,734 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_unit_parser.py' to batch 28
+2025-11-15 13:15:55,735 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_unit_main.py
+2025-11-15 13:15:55,735 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_unit_main.py' to batch 28
+2025-11-15 13:15:55,735 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_api_get_id.py
+2025-11-15 13:15:55,736 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_api_get_id.py' to batch 28
+2025-11-15 13:15:55,736 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_integration_api_workflow_integration.py
+2025-11-15 13:15:55,736 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_integration_api_workflow_integration.py' to batch 28
+2025-11-15 13:15:55,736 - qa_automata - INFO - SAVE_TESTS_BATCH: Processing test file: test_integration_external_api_integration.py
+2025-11-15 13:15:55,737 - qa_automata - INFO - SAVE_TESTS_BATCH: Added test 'test_integration_external_api_integration.py' to batch 28
+2025-11-15 13:15:55,821 - qa_automata - INFO - SAVE_TESTS_BATCH: Successfully saved 5 tests in batch 28 for project 5
+2025-11-15 13:15:55,822 - qa_automata - INFO - ✅ TESTS_SAVED: Tests saved for project 5, batch 28
+2025-11-15 13:15:55,822 - qa_automata - INFO - 🧹 Cleaning up temporary repository: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u
+2025-11-15 13:15:55,865 - qa_automata - INFO - Successfully cleaned up temporary repository: C:\Users\Danial\AppData\Local\Temp\repo_0bd7mz0u
+2025-11-15 13:15:55,866 - qa_automata - INFO - ✅ Temporary repository cleaned up
+2025-11-15 13:16:29,068 - qa_automata - INFO - 🚀 Starting push tests and cases for project 5
+2025-11-15 13:16:29,239 - qa_automata - INFO - Cloning https://github.com/danyayok/EIS_parser_and2libs (branch: main) to C:\Users\Danial\AppData\Local\Temp\repo_9e3kfufl
+2025-11-15 13:16:30,755 - qa_automata - INFO - Repository cloned successfully to C:\Users\Danial\AppData\Local\Temp\repo_9e3kfufl
+2025-11-15 13:16:30,770 - qa_automata - INFO - 🚀 Starting push process for 5 tests and 0 test cases to branch 'qa-automated-tests' in folder 'qa_automated_tests'
+2025-11-15 13:16:31,689 - qa_automata - INFO - ✅ Repository remote is accessible
+2025-11-15 13:16:32,080 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_unit_parser.py
+2025-11-15 13:16:32,083 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_unit_main.py
+2025-11-15 13:16:32,086 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_api_get_id.py
+2025-11-15 13:16:32,089 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_integration_api_workflow_integration.py
+2025-11-15 13:16:32,096 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_integration_external_api_integration.py
+2025-11-15 13:16:32,096 - qa_automata - INFO - 🔄 Starting commit and push to branch 'qa-automated-tests'
+2025-11-15 13:16:32,368 - qa_automata - INFO - ✅ Git authentication configured
+2025-11-15 13:16:32,372 - qa_automata - INFO - 🌱 Creating new branch 'qa-automated-tests'...
+2025-11-15 13:16:32,567 - qa_automata - INFO - ✅ Created and switched to branch 'qa-automated-tests'
+2025-11-15 13:16:32,568 - qa_automata - INFO - 📦 Adding files to git...
+2025-11-15 13:16:33,034 - qa_automata - INFO - 💾 Creating commit: Add generated tests and test cases
+2025-11-15 13:16:33,303 - qa_automata - INFO - 🚀 Pushing to remote branch 'qa-automated-tests'...
+2025-11-15 13:16:35,470 - git.remote - WARNING - Error lines received while fetching: error: failed to push some refs to 'https://github.com/danyayok/EIS_parser_and2libs'
+2025-11-15 13:16:35,471 - qa_automata - ERROR - ❌ Push to branch failed: Push failed: [rejected] (fetch first)
+
+2025-11-15 13:16:35,767 - git.cmd - INFO - Ignored error after process had died: OSError(9, 'Неверный дескриптор', None, 6, None)
+2025-11-15 13:16:35,768 - git.cmd - INFO - Ignored error after process had died: OSError(9, 'Неверный дескриптор', None, 6, None)
+2025-11-15 13:16:35,770 - git.cmd - INFO - Ignored error after process had died: OSError(9, 'Неверный дескриптор', None, 6, None)
+2025-11-15 13:16:35,801 - git.cmd - INFO - Ignored error after process had died: OSError(9, 'Неверный дескриптор', None, 6, None)
+2025-11-15 13:21:16,653 - qa_automata - INFO - 🚀 INIT: Starting app dependencies initialization
+2025-11-15 13:21:16,653 - qa_automata - INFO - ✅ INIT: Dependencies initialized successfully
+2025-11-15 13:21:16,654 - qa_automata - INFO - ✅ INIT: Pipeline: <app.services.generate_pipeline.TestGenerationPipeline object at 0x0000023D5887E000>
+2025-11-15 13:21:16,654 - qa_automata - INFO - All app dependencies initialized
+2025-11-15 13:21:23,810 - qa_automata - INFO - 🚀 Starting push tests and cases for project 5
+2025-11-15 13:21:24,004 - qa_automata - INFO - Cloning https://github.com/danyayok/EIS_parser_and2libs (branch: main) to C:\Users\Danial\AppData\Local\Temp\repo_5rlcw7ic
+2025-11-15 13:21:25,425 - qa_automata - INFO - Repository cloned successfully to C:\Users\Danial\AppData\Local\Temp\repo_5rlcw7ic
+2025-11-15 13:21:25,425 - qa_automata - INFO - 🚀 Starting push process for 5 tests and 0 test cases to branch 'qa-automated-tests' in folder 'qa_automated_tests'
+2025-11-15 13:21:26,396 - qa_automata - INFO - ✅ Repository remote is accessible
+2025-11-15 13:21:26,778 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_unit_parser.py
+2025-11-15 13:21:26,785 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_unit_main.py
+2025-11-15 13:21:26,788 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_api_get_id.py
+2025-11-15 13:21:26,791 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_integration_api_workflow_integration.py
+2025-11-15 13:21:26,795 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_integration_external_api_integration.py
+2025-11-15 13:21:26,804 - qa_automata - INFO - 🔄 Starting commit and push to branch 'qa-automated-tests'
+2025-11-15 13:21:27,070 - qa_automata - INFO - ✅ Git authentication configured
+2025-11-15 13:21:27,074 - qa_automata - INFO - 📥 Fetching latest changes from remote...
+2025-11-15 13:21:28,668 - qa_automata - INFO - 📋 Remote branches: ['HEAD', 'main']
+2025-11-15 13:21:28,670 - qa_automata - INFO - 🔍 Branch status - Local: False, Remote: False
+2025-11-15 13:21:28,670 - qa_automata - INFO - 🌱 Creating new branch 'qa-automated-tests' from current HEAD...
+2025-11-15 13:21:28,837 - qa_automata - INFO - ✅ Created and switched to branch 'qa-automated-tests'
+2025-11-15 13:21:28,837 - qa_automata - INFO - 📦 Adding files to git...
+2025-11-15 13:21:29,322 - qa_automata - INFO - 💾 Creating commit: Add generated tests and test cases
+2025-11-15 13:21:29,584 - qa_automata - INFO - 🚀 Pushing to remote branch 'qa-automated-tests'...
+2025-11-15 13:21:29,585 - qa_automata - INFO - 🆕 First push to new remote branch 'qa-automated-tests'
+2025-11-15 13:21:31,269 - git.remote - WARNING - Error lines received while fetching: error: failed to push some refs to 'https://github.com/danyayok/EIS_parser_and2libs'
+2025-11-15 13:21:31,270 - qa_automata - INFO - 📊 Push info: [rejected] (fetch first)
+, flags: 1032
+2025-11-15 13:21:31,270 - qa_automata - ERROR - ❌ Push failed: [rejected] (fetch first)
+
+2025-11-15 13:24:27,941 - qa_automata - INFO - 🚀 INIT: Starting app dependencies initialization
+2025-11-15 13:24:27,943 - qa_automata - INFO - ✅ INIT: Dependencies initialized successfully
+2025-11-15 13:24:27,943 - qa_automata - INFO - ✅ INIT: Pipeline: <app.services.generate_pipeline.TestGenerationPipeline object at 0x0000018B20875010>
+2025-11-15 13:24:27,944 - qa_automata - INFO - All app dependencies initialized
+2025-11-15 13:24:29,931 - qa_automata - INFO - 🚀 Starting push tests and cases for project 5
+2025-11-15 13:24:30,143 - qa_automata - INFO - Cloning https://github.com/danyayok/EIS_parser_and2libs (branch: main) to C:\Users\Danial\AppData\Local\Temp\repo_1tn4egqf
+2025-11-15 13:24:31,609 - qa_automata - INFO - Repository cloned successfully to C:\Users\Danial\AppData\Local\Temp\repo_1tn4egqf
+2025-11-15 13:24:31,610 - qa_automata - INFO - 🚀 Starting push process for 5 tests and 0 test cases to branch 'qa-automated-tests' in folder 'qa_automated_tests'
+2025-11-15 13:24:32,558 - qa_automata - INFO - ✅ Repository remote is accessible
+2025-11-15 13:24:32,945 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_unit_parser.py
+2025-11-15 13:24:32,948 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_unit_main.py
+2025-11-15 13:24:32,955 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_api_get_id.py
+2025-11-15 13:24:32,958 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_integration_api_workflow_integration.py
+2025-11-15 13:24:32,961 - qa_automata - INFO - 📝 Created file: qa_automated_tests/test_integration_external_api_integration.py
+2025-11-15 13:24:32,962 - qa_automata - INFO - 🔄 Starting commit and push to branch 'qa-automated-tests'
+2025-11-15 13:24:33,255 - qa_automata - INFO - ✅ Git authentication configured
+2025-11-15 13:24:33,258 - qa_automata - INFO - 📥 Fetching latest changes from remote...
+2025-11-15 13:24:34,906 - qa_automata - INFO - 📋 Remote branches: ['HEAD', 'main']
+2025-11-15 13:24:34,909 - qa_automata - INFO - 🔍 Branch status - Local: False, Remote: False
+2025-11-15 13:24:34,909 - qa_automata - INFO - 🌱 Creating new branch 'qa-automated-tests' from current HEAD...
+2025-11-15 13:24:35,073 - qa_automata - INFO - ✅ Created and switched to branch 'qa-automated-tests'
+2025-11-15 13:24:35,074 - qa_automata - INFO - 📦 Adding files to git...
+2025-11-15 13:24:35,498 - qa_automata - INFO - 💾 Creating commit: Add generated tests and test cases
+2025-11-15 13:24:35,729 - qa_automata - INFO - 🚀 Pushing to remote branch 'qa-automated-tests'...
+2025-11-15 13:24:35,730 - qa_automata - INFO - 🆕 First push to new remote branch 'qa-automated-tests'
+2025-11-15 13:24:37,394 - git.remote - WARNING - Error lines received while fetching: error: failed to push some refs to 'https://github.com/danyayok/EIS_parser_and2libs'
+2025-11-15 13:24:37,395 - qa_automata - INFO - 📊 Push info: [rejected] (fetch first)
+, flags: 1032
+2025-11-15 13:24:37,398 - qa_automata - ERROR - ❌ Push failed: [rejected] (fetch first)
+
+2025-11-15 13:25:39,152 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:25:39,842 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:26:29,732 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:26:30,378 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:27:28,562 - qa_automata - INFO - Getting projects for user 1
+2025-11-15 13:27:29,262 - qa_automata - INFO - Getting projects for user 1

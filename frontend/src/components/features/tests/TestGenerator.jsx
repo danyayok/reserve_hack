@@ -9,28 +9,125 @@ import { projectsAPI, testsAPI } from '../../../services/api';
 const TestGenerator = ({ project, testResults, onRunTests }) => {
   const [activeMode, setActiveMode] = useState('tests');
   const [config, setConfig] = useState({
-  framework: 'auto',
-  coverage_target: 80,
-  generate_unit_tests: true,
-  generate_integration_tests: true,
-  generate_e2e_tests: false,
-  include_comments: true,
-  generate_documentation: false,
-  documentation_format: 'txt',
-  test_pattern: 'standard',
-  test_directory: '',
-  custom_test_path: false,
-  generate_test_cases: false,
-  test_case_format: 'excel',
-  include_test_steps: true,
-  include_expected_results: true,
-  test_case_level: 'detailed',
-  max_test_cases: 50
-});
+    framework: 'auto',
+    coverage_target: 80,
+    generate_unit_tests: true,
+    generate_integration_tests: true,
+    generate_e2e_tests: false,
+    include_comments: true,
+    generate_documentation: false,
+    documentation_format: 'txt',
+    test_pattern: 'standard',
+    test_directory: '',
+    custom_test_path: false,
+    generate_test_cases: false,
+    test_case_format: 'excel',
+    include_test_steps: true,
+    include_expected_results: true,
+    test_case_level: 'detailed',
+    max_test_cases: 50
+  });
 
   const [generating, setGenerating] = useState(false);
-  const [generatedTests, setGeneratedTests] = useState([]); // Инициализируем пустым массивом
+  const [generatedTests, setGeneratedTests] = useState([]);
   const [hasHtmlFiles, setHasHtmlFiles] = useState(false);
+
+  const handleGenerateTests = async () => {
+  setGenerating(true);
+  setGeneratedTests([]);
+
+  try {
+    const testConfig = {
+      framework: config.framework,
+      coverage_target: parseInt(config.coverage_target),
+      test_types: {
+        unit: config.generate_unit_tests,
+        integration: config.generate_integration_tests,
+        e2e: config.generate_e2e_tests && hasHtmlFiles
+      },
+      include_comments: config.include_comments,
+      documentation: config.generate_documentation ? {
+        generate: true,
+        format: config.documentation_format
+      } : { generate: false },
+      test_pattern: config.test_pattern,
+      test_directory: config.custom_test_path ? config.test_directory : undefined
+    };
+
+    console.log('📤 Отправка конфигурации тестов:', testConfig);
+
+    // Вызов API для генерации тестов
+    const result = await testsAPI.generateTests(project.id, testConfig);
+
+    console.log('📥 Полный ответ от API:', result);
+
+    // ОБНОВЛЕННАЯ ОБРАБОТКА ОТВЕТА
+    if (result.status === 'success') {
+      // Преобразуем test_files в массив тестов для отображения
+      const testFiles = result.test_files || {};
+      const testsArray = Object.entries(testFiles).map(([filename, content]) => ({
+        name: filename,
+        file: filename,
+        content: content,
+        type: filename.includes('integration') ? 'integration' :
+               filename.includes('e2e') ? 'e2e' :
+               filename.includes('api') ? 'api' : 'unit',
+        framework: result.framework_used || config.framework
+      }));
+
+      setGeneratedTests(testsArray);
+
+      // Показываем уведомление о успехе
+      alert(`✅ ${result.message || `Успешно сгенерировано ${result.generated_tests || testsArray.length} тестов!`}`);
+
+      // Если есть документация - сообщаем об этом
+      if (result.documentation_generated) {
+        alert('📄 Документация также была сгенерирована');
+      }
+    } else {
+      // Обработка ошибки
+      alert(`❌ ${result.error || result.message || 'Неизвестная ошибка при генерации тестов'}`);
+    }
+
+  } catch (error) {
+    console.error('💥 Test generation error:', error);
+
+    let errorMessage = 'Ошибка генерации тестов: ';
+
+    if (error.message.includes('network') || error.message.includes('Network')) {
+      errorMessage += 'Проблемы с сетью. Проверьте подключение.';
+    } else if (error.message.includes('timeout')) {
+      errorMessage += 'Таймаут запроса. Попробуйте позже.';
+    } else if (error.message.includes('framework')) {
+      errorMessage += 'Неподдерживаемый фреймворк тестирования.';
+    } else {
+      errorMessage += error.message;
+    }
+
+    alert(`❌ ${errorMessage}`);
+
+    // Для отладки - устанавливаем mock данные
+    const mockTests = [
+      {
+        name: 'Example Test 1',
+        file: 'test_example.py',
+        type: 'unit',
+        framework: 'pytest',
+        content: 'def test_example():\n    assert 1 + 1 == 2'
+      },
+      {
+        name: 'Example Test 2',
+        file: 'test_integration.py',
+        type: 'integration',
+        framework: 'pytest',
+        content: 'def test_integration():\n    # Integration test example\n    pass'
+      }
+    ];
+    setGeneratedTests(mockTests);
+  } finally {
+    setGenerating(false);
+  }
+};
 
   // Проверяем наличие HTML файлов в проекте
   useEffect(() => {
@@ -40,15 +137,12 @@ const TestGenerator = ({ project, testResults, onRunTests }) => {
         if (analysis?.result) {
           const result = analysis.result;
 
-          // Проверяем технологии
           const hasHtmlTech = result.technologies?.some(tech =>
             tech.toLowerCase().includes('html')
           );
 
-          // Проверяем структуру файлов (рекурсивно)
           const hasHtmlFiles = checkFileStructure(result.file_structure || {});
 
-          // Проверяем фреймворки
           const hasWebFrameworks = result.frameworks?.some(fw =>
             ['react', 'vue', 'angular', 'django', 'flask', 'express']
               .includes(fw.toLowerCase())
@@ -104,33 +198,52 @@ const TestGenerator = ({ project, testResults, onRunTests }) => {
   };
 
   const handleGenerateTestCases = async () => {
-  setGenerating(true);
+    setGenerating(true);
 
-  try {
-    const result = await testsAPI.generateTestCases(project.id, {
-      test_case_config: {
+    try {
+      console.log('Starting test case generation with config:', {
         format: config.test_case_format,
         include_steps: config.include_test_steps,
         include_expected_results: config.include_expected_results,
         level: config.test_case_level,
         max_test_cases: config.max_test_cases
-      },
-      user_files: [] // Можно добавить загрузку файлов
-    });
+      });
 
-    if (result.status === 'success') {
-      alert(`✅ Сгенерировано ${result.test_cases_count} тест-кейсов!`);
-      // Можно добавить отображение тест-кейсов
-    } else {
-      alert('❌ Ошибка генерации тест-кейсов: ' + (result.error || 'Неизвестная ошибка'));
+      const result = await testsAPI.generateTestCases(project.id, {
+        test_case_config: {
+          format: config.test_case_format,
+          include_steps: config.include_test_steps,
+          include_expected_results: config.include_expected_results,
+          level: config.test_case_level,
+          max_test_cases: config.max_test_cases
+        },
+        user_files: []
+      });
+
+      console.log('Test case generation result:', result);
+
+      if (result.status === 'success') {
+        alert(`✅ Сгенерировано ${result.test_cases_count || result.saved_count || 0} тест-кейсов!`);
+      } else {
+        alert('❌ Ошибка генерации тест-кейсов: ' + (result.error || 'Неизвестная ошибка'));
+      }
+    } catch (error) {
+      console.error('Test case generation error:', error);
+
+      let errorMessage = 'Ошибка генерации тест-кейсов: ';
+      if (error.status === 404) {
+        errorMessage += 'Эндпоинт не найден. Проверьте API путь.';
+      } else if (error.status === 500) {
+        errorMessage += 'Ошибка сервера. Попробуйте позже.';
+      } else {
+        errorMessage += error.message;
+      }
+
+      alert(`❌ ${errorMessage}`);
+    } finally {
+      setGenerating(false);
     }
-  } catch (error) {
-    console.error('Test case generation error:', error);
-    alert('❌ Ошибка генерации тест-кейсов: ' + error.message);
-  } finally {
-    setGenerating(false);
-  }
-};
+  };
 
   const getTestTypesDescription = () => {
     const types = [];
@@ -343,35 +456,35 @@ const TestGenerator = ({ project, testResults, onRunTests }) => {
                   </label>
 
                   {/* E2E тесты - с улучшенным отображением */}
-                    <div className={`space-y-3 ${hasHtmlFiles ? 'opacity-100' : 'opacity-60'}`}>
-                      <label className={`flex items-center space-x-3 ${!hasHtmlFiles && 'cursor-not-allowed'}`}>
-                        <input
-                          type="checkbox"
-                          checked={config.generate_e2e_tests}
-                          onChange={handleConfigChange('generate_e2e_tests')}
-                          disabled={!hasHtmlFiles}
-                          className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 disabled:opacity-50"
-                        />
-                        <span className="text-sm text-gray-700">
-                          <div className="font-medium flex items-center">
-                            E2E тесты
-                            {!hasHtmlFiles && (
-                              <span className="ml-2 text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
-                                Недоступно
-                              </span>
-                            )}
-                          </div>
-                          <div className="text-gray-500">
-                            End-to-end тестирование веб-интерфейсов
-                            {!hasHtmlFiles && (
-                              <span className="text-orange-600 text-xs block mt-1">
-                                ⚠️ Для E2E тестов нужен веб-проект с HTML файлами
-                              </span>
-                            )}
-                          </div>
-                        </span>
-                      </label>
-                    </div>
+                  <div className={`space-y-3 ${hasHtmlFiles ? 'opacity-100' : 'opacity-60'}`}>
+                    <label className={`flex items-center space-x-3 ${!hasHtmlFiles && 'cursor-not-allowed'}`}>
+                      <input
+                        type="checkbox"
+                        checked={config.generate_e2e_tests}
+                        onChange={handleConfigChange('generate_e2e_tests')}
+                        disabled={!hasHtmlFiles}
+                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 disabled:opacity-50"
+                      />
+                      <span className="text-sm text-gray-700">
+                        <div className="font-medium flex items-center">
+                          E2E тесты
+                          {!hasHtmlFiles && (
+                            <span className="ml-2 text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
+                              Недоступно
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-gray-500">
+                          End-to-end тестирование веб-интерфейсов
+                          {!hasHtmlFiles && (
+                            <span className="text-orange-600 text-xs block mt-1">
+                              ⚠️ Для E2E тестов нужен веб-проект с HTML файлами
+                            </span>
+                          )}
+                        </div>
+                      </span>
+                    </label>
+                  </div>
 
                   <label className="flex items-center space-x-3">
                     <input
@@ -469,87 +582,89 @@ const TestGenerator = ({ project, testResults, onRunTests }) => {
                     </div>
                   )}
                 </div>
-                 <div className="space-y-3 border-t pt-4">
-      <label className="flex items-center space-x-3">
-        <input
-          type="checkbox"
-          checked={config.generate_test_cases}
-          onChange={handleConfigChange('generate_test_cases')}
-          className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-        />
-        <span className="text-sm text-gray-700">
-          <div className="font-medium">Генерировать тест-кейсы</div>
-          <div className="text-gray-500">Создать структурированные тест-кейсы</div>
-        </span>
-      </label>
 
-      {config.generate_test_cases && (
-        <div className="ml-6 space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Формат тест-кейсов
-            </label>
-            <select
-              value={config.test_case_format}
-              onChange={handleConfigChange('test_case_format')}
-              className="w-full p-2 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500"
-            >
-              <option value="excel">Excel</option>
-              <option value="word">Word</option>
-              <option value="txt">Text</option>
-              <option value="json">JSON</option>
-            </select>
-          </div>
+                {/* Генерация тест-кейсов */}
+                <div className="space-y-3 border-t pt-4">
+                  <label className="flex items-center space-x-3">
+                    <input
+                      type="checkbox"
+                      checked={config.generate_test_cases}
+                      onChange={handleConfigChange('generate_test_cases')}
+                      className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    />
+                    <span className="text-sm text-gray-700">
+                      <div className="font-medium">Генерировать тест-кейсы</div>
+                      <div className="text-gray-500">Создать структурированные тест-кейсы</div>
+                    </span>
+                  </label>
 
-          <div className="grid grid-cols-2 gap-4">
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                checked={config.include_test_steps}
-                onChange={handleConfigChange('include_test_steps')}
-                className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-              />
-              <span className="text-sm text-gray-700">Включать шаги</span>
-            </label>
+                  {config.generate_test_cases && (
+                    <div className="ml-6 space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Формат тест-кейсов
+                        </label>
+                        <select
+                          value={config.test_case_format}
+                          onChange={handleConfigChange('test_case_format')}
+                          className="w-full p-2 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500"
+                        >
+                          <option value="excel">Excel</option>
+                          <option value="word">Word</option>
+                          <option value="txt">Text</option>
+                          <option value="json">JSON</option>
+                        </select>
+                      </div>
 
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                checked={config.include_expected_results}
-                onChange={handleConfigChange('include_expected_results')}
-                className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-              />
-              <span className="text-sm text-gray-700">Ожидаемые результаты</span>
-            </label>
-          </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <label className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            checked={config.include_test_steps}
+                            onChange={handleConfigChange('include_test_steps')}
+                            className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                          />
+                          <span className="text-sm text-gray-700">Включать шаги</span>
+                        </label>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Уровень детализации
-            </label>
-            <select
-              value={config.test_case_level}
-              onChange={handleConfigChange('test_case_level')}
-              className="w-full p-2 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500"
-            >
-              <option value="minimal">Минимальный</option>
-              <option value="standard">Стандартный</option>
-              <option value="detailed">Детальный</option>
-            </select>
-          </div>
+                        <label className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            checked={config.include_expected_results}
+                            onChange={handleConfigChange('include_expected_results')}
+                            className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                          />
+                          <span className="text-sm text-gray-700">Ожидаемые результаты</span>
+                        </label>
+                      </div>
 
-          <Button
-            onClick={handleGenerateTestCases}
-            loading={generating}
-            variant="primary"
-            size="medium"
-            className="w-full"
-          >
-            📋 Сгенерировать тест-кейсы
-          </Button>
-        </div>
-      )}
-    </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Уровень детализации
+                        </label>
+                        <select
+                          value={config.test_case_level}
+                          onChange={handleConfigChange('test_case_level')}
+                          className="w-full p-2 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500"
+                        >
+                          <option value="minimal">Минимальный</option>
+                          <option value="standard">Стандартный</option>
+                          <option value="detailed">Детальный</option>
+                        </select>
+                      </div>
+
+                      <Button
+                        onClick={handleGenerateTestCases}
+                        loading={generating}
+                        variant="primary"
+                        size="medium"
+                        className="w-full"
+                      >
+                        📋 Сгенерировать тест-кейсы
+                      </Button>
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Правая колонка - Предпросмотр и действия */}
@@ -715,7 +830,8 @@ const TestGenerator = ({ project, testResults, onRunTests }) => {
                 </button>
               </div>
             </div>
-        </div>
+          </div>
+
           {/* Загрузка спецификации */}
           <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg border border-purple-200 shadow-sm p-6">
             <TestSpecificationForm

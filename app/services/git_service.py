@@ -188,25 +188,58 @@ class GitService:
                 settings.GITHUB_USERNAME
             )
 
-            # 🔥 СОЗДАЕМ ИЛИ ПЕРЕКЛЮЧАЕМСЯ НА ВЕТКУ
+            # 🔥 УЛУЧШЕННАЯ ПРОВЕРКА И ПОДГОТОВКА ВЕТКИ
             try:
-                # Проверяем существует ли ветка
-                if branch in [b.name for b in repo.branches]:
-                    logger.info(f"📁 Branch '{branch}' exists, checking out...")
+                # Получаем remote ветки ПРАВИЛЬНЫМ способом
+                remote_branches = self._get_remote_branches(repo)
+                logger.info(f"📋 Remote branches: {remote_branches}")
+
+                # Проверяем существует ли ветка локально
+                local_branch_exists = branch in [b.name for b in repo.branches]
+                # Проверяем существует ли ветка на remote
+                remote_branch_exists = branch in remote_branches
+
+                logger.info(f"🔍 Branch status - Local: {local_branch_exists}, Remote: {remote_branch_exists}")
+
+                if local_branch_exists:
+                    logger.info(f"📁 Branch '{branch}' exists locally, checking out...")
                     repo.git.checkout(branch)
 
-                    # Пуллим последние изменения если ветка существует
-                    try:
-                        origin = repo.remote('origin')
-                        origin.pull(branch)
-                        logger.info(f"✅ Pulled latest changes from branch '{branch}'")
-                    except GitCommandError as pull_error:
-                        logger.warning(f"⚠️ Pull failed: {pull_error}")
+                    # 🔥 ЕСЛИ ВЕТКА СУЩЕСТВУЕТ НА REMOTE - ДЕЛАЕМ PULL
+                    if remote_branch_exists:
+                        try:
+                            logger.info(f"📥 Pulling latest changes from remote branch '{branch}'...")
+                            origin = repo.remote('origin')
+                            origin.pull(branch)
+                            logger.info(f"✅ Successfully pulled latest changes from branch '{branch}'")
+                        except GitCommandError as pull_error:
+                            logger.error(f"❌ Pull failed: {pull_error}")
+                            # Если pull не удался, пытаемся сделать rebase
+                            try:
+                                logger.info("🔄 Trying git pull --rebase...")
+                                repo.git.pull('--rebase', 'origin', branch)
+                                logger.info("✅ Successfully rebased")
+                            except GitCommandError as rebase_error:
+                                logger.error(f"❌ Rebase also failed: {rebase_error}")
+                                return {
+                                    "success": False,
+                                    "error": f"Failed to sync with remote branch: {rebase_error}"
+                                }
+                    else:
+                        logger.info(f"ℹ️ Branch '{branch}' exists only locally")
+
                 else:
-                    # Создаем новую ветку
-                    logger.info(f"🌱 Creating new branch '{branch}'...")
-                    repo.git.checkout('-b', branch)
-                    logger.info(f"✅ Created and switched to branch '{branch}'")
+                    # Ветка не существует локально
+                    if remote_branch_exists:
+                        logger.info(f"🌱 Branch '{branch}' exists on remote, creating local tracking branch...")
+                        # Создаем локальную ветку, которая отслеживает remote
+                        repo.git.checkout('-b', branch, f'origin/{branch}')
+                        logger.info(f"✅ Created local tracking branch for '{branch}'")
+                    else:
+                        # Создаем новую ветку от текущего HEAD
+                        logger.info(f"🌱 Creating new branch '{branch}' from current HEAD...")
+                        repo.git.checkout('-b', branch)
+                        logger.info(f"✅ Created and switched to branch '{branch}'")
 
             except GitCommandError as branch_error:
                 logger.error(f"❌ Branch operation failed: {branch_error}")
@@ -237,26 +270,84 @@ class GitService:
             if not origin:
                 raise Exception("No remote 'origin' found")
 
-            # 🔥 ПУШ В УДАЛЕННУЮ ВЕТКУ
+            # 🔥 УЛУЧШЕННЫЙ ПУШ С ПРАВИЛЬНОЙ ПРОВЕРКОЙ ВЕТОК
             logger.info(f"🚀 Pushing to remote branch '{branch}'...")
             try:
-                # Пуш с установкой upstream если ветка новая
-                push_result = origin.push(branch, set_upstream=True)
+                # ПЕРЕПРОВЕРЯЕМ существование ветки на remote перед push
+                remote_branches_after = self._get_remote_branches(repo)
+                remote_branch_exists_after = branch in remote_branches_after
+
+                logger.info(f"🔍 Final branch check - Remote exists: {remote_branch_exists_after}")
+
+                # Пуш с установкой upstream если ветка новая на remote
+                if not remote_branch_exists_after:
+                    logger.info(f"🆕 First push to new remote branch '{branch}'")
+                    push_result = origin.push(branch, set_upstream=True)
+                else:
+                    logger.info(f"📤 Pushing to existing remote branch '{branch}'")
+                    push_result = origin.push(branch)
 
                 # Проверяем результат
+                push_success = True
+                error_msg = ""
                 for info in push_result:
+                    logger.info(f"📊 Push info: {info.summary}, flags: {info.flags}")
                     if info.flags & info.ERROR:
                         error_msg = f"Push failed: {info.summary}"
-                        raise Exception(error_msg)
+                        logger.error(f"❌ {error_msg}")
+                        push_success = False
+                        break
+                    elif info.flags & info.REJECTED:
+                        error_msg = f"Push rejected: {info.summary}"
+                        logger.error(f"❌ {error_msg}")
+                        push_success = False
 
-                logger.info(f"✅ Successfully pushed to branch '{branch}'")
+                        # 🔥 ОБРАБОТКА ОТКЛОНЕННОГО ПУША ДЛЯ СУЩЕСТВУЮЩЕЙ ВЕТКИ
+                        if "non-fast-forward" in info.summary.lower() or "fetch first" in info.summary.lower():
+                            logger.info("🔄 Detected sync issue, pulling latest changes...")
+                            try:
+                                # Делаем fetch чтобы получить актуальные данные
+                                origin.fetch()
 
-                return {
-                    "success": True,
-                    "commit_hash": commit.hexsha,
-                    "branch": branch,
-                    "message": f"Successfully pushed to branch '{branch}'"
-                }
+                                # Пытаемся сделать pull с rebase
+                                logger.info("🔄 Attempting git pull --rebase...")
+                                repo.git.pull('--rebase', 'origin', branch)
+                                logger.info("✅ Successfully rebased, retrying push...")
+
+                                # Повторяем коммит если нужно
+                                if repo.index.diff("HEAD"):
+                                    repo.git.add(A=True)
+                                    commit = repo.index.commit(f"{commit_message} (after rebase)")
+
+                                # Повторяем push
+                                push_result = origin.push(branch)
+                                for retry_info in push_result:
+                                    if retry_info.flags & (retry_info.ERROR | retry_info.REJECTED):
+                                        push_success = False
+                                        error_msg = f"Push still rejected after rebase: {retry_info.summary}"
+                                        logger.error(f"❌ {error_msg}")
+                                    else:
+                                        push_success = True
+                                        logger.info("✅ Push successful after rebase")
+                            except Exception as rebase_error:
+                                push_success = False
+                                error_msg = f"Rebase failed: {rebase_error}"
+                                logger.error(f"❌ {error_msg}")
+
+                if push_success:
+                    logger.info(f"✅ Successfully pushed to branch '{branch}'")
+                    return {
+                        "success": True,
+                        "commit_hash": commit.hexsha,
+                        "branch": branch,
+                        "message": f"Successfully pushed to branch '{branch}'"
+                    }
+                else:
+                    return {
+                        "success": False,
+                        "error": error_msg,
+                        "commit_hash": commit.hexsha
+                    }
 
             except GitCommandError as push_error:
                 error_msg = f"Git push error: {push_error}"
@@ -267,6 +358,12 @@ class GitService:
                     return {
                         "success": False,
                         "error": "Authentication failed. Check your GitHub token permissions.",
+                        "details": str(push_error)
+                    }
+                elif "non-fast-forward" in str(push_error).lower() or "fetch first" in str(push_error).lower():
+                    return {
+                        "success": False,
+                        "error": "Push rejected: remote contains work that you do not have locally. Please pull and merge changes first.",
                         "details": str(push_error)
                     }
                 else:
@@ -283,6 +380,24 @@ class GitService:
                 "success": False,
                 "error": error_msg
             }
+
+    def _get_remote_branches(self, repo: Repo) -> List[str]:
+        """Получает список веток с remote ПРАВИЛЬНЫМ способом"""
+        try:
+            origin = repo.remote('origin')
+            # Используем git ls-remote для получения всех веток
+            branches = []
+            for ref in origin.refs:
+                if ref.name.startswith('origin/'):
+                    branch_name = ref.name.replace('origin/', '')
+                    # Исключаем HEAD
+                    if branch_name != 'HEAD':
+                        branches.append(branch_name)
+            logger.info(f"🌿 Found remote branches: {branches}")
+            return branches
+        except Exception as e:
+            logger.warning(f"⚠️ Could not get remote branches: {e}")
+            return []
 
     def _setup_git_authentication(self, repo: Repo, token: str = None, username: str = None):
         """Улучшенная аутентификация с username"""

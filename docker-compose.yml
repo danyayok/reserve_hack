@@ -1,42 +1,118 @@
-version: '3.8'
+version: "3.8"
+
 services:
-  db:
+  postgres:
     image: postgres:15
+    restart: always
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
-      - db-data:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - appnet
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   redis:
     image: redis:7
-    ports:
-      - "6379:6379"
+    restart: always
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    networks:
+      - appnet
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   backend:
-    build: .
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
-    volumes:
-      - ./:/usr/src/app
+    build:
+      context: ./app
+    image: qasha_backend:latest
+    restart: on-failure
     env_file:
       - .env
+    volumes:
+      - ./app:/usr/src/app:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - appnet
+    command: ["./entrypoint.sh"]
     ports:
       - "8000:8000"
-    depends_on:
-      - db
-      - redis
 
-  celery:
-    build: .
-    command: celery -A app.tasks.worker.celery_app worker --loglevel=info
+  worker:
+    image: qasha_backend:latest
+    restart: on-failure
     env_file:
       - .env
+    volumes:
+      - ./app:/usr/src/app:ro
     depends_on:
+      - backend
       - redis
-      - db
+      - postgres
+    networks:
+      - appnet
+    command: ["sh", "-c", "celery -A app.celery_app.celery_app worker --loglevel=info -Q analysis,generation,monitoring,maintenance"]
+
+  beat:
+    image: qasha_backend:latest
+    restart: on-failure
+    env_file:
+      - .env
+    volumes:
+      - ./app:/usr/src/app:ro
+    depends_on:
+      - backend
+      - redis
+      - postgres
+    networks:
+      - appnet
+    command: ["sh", "-c", "celery -A app.celery_app.celery_app beat --loglevel=info"]
+
+  frontend:
+    build:
+      context: ./frontend
+    image: qasha_frontend:latest
+    restart: on-failure
+    networks:
+      - appnet
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+    command: ["true"]
+
+  nginx:
+    image: nginx:stable-alpine
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - appnet
 
 volumes:
-  db-data:
+  pgdata:
+  redisdata:
+
+networks:
+  appnet:
+    driver: bridge
